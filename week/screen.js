@@ -81,32 +81,24 @@ function mountGuidedWeek(host, requestedPage) {
     save();
     navTo(data.quizDone ? "saved-week" : "start");
   }
-  function storeScreen() {
-    const options = (entries, value) =>
-      entries
-        .map(
-          ([key, label]) =>
-            '<option value="' +
-            $(key) +
-            '" ' +
-            (key === value ? "selected" : "") +
-            ">" +
-            $(label) +
-            "</option>",
-        )
-        .join("");
+  function selectOptions(entries, value) {
+    return entries.map(([id, label]) =>
+      '<option value="' + $(id) + '"' + (id === value ? " selected" : "") + ">" + $(label) + "</option>",
+    ).join("");
+  }
+  function citySelect() {
     const cities = Object.entries(priceCities)
       .filter(([id]) => id !== "other")
       .map(([id, names]) => [id, names[0]]);
-    const city =
-      '<label class="control">Город для расчёта<select id="week-city">' +
-      options(cities, s.city) +
-      "</select></label>";
+    return '<label class="control">Город для расчёта<select id="week-city">' +
+      selectOptions(cities, s.city) + "</select></label>";
+  }
+  function storeScreen() {
     const shelf = weeklyPrices.storeId(s);
     const outlet =
       s.store === "magnit" && s.city === "moscow"
         ? '<label class="control">Магазин<select id="week-outlet">' +
-          options([
+          selectOptions([
             ...(storeShelf("eda_magnit") ? [["eda_magnit", "Яндекс Еда · " + storeShelf("eda_magnit").address]] : []),
             ...Object.entries(shopLocations)
           ], shelf) +
@@ -117,9 +109,9 @@ function mountGuidedWeek(host, requestedPage) {
       : s.city === "moscow" && s.store === "svetofor"
       ? "Московский каталог Яндекс Еды пока не подтверждён. Для расчёта используем средние цены и оценки."
       : shelf ? shopCaption(shelf)
-      : "Для этой сети используем доступные средние цены и оценки продуктов.";
+      : priceCityHint({id: s.city}) + ". Для продуктов без наблюдений используем доступную оценку.";
     return (
-      city +
+      citySelect() +
       '<div class="tilegrid stores">' +
       Object.entries(stores)
         .map(([v, title]) =>
@@ -883,7 +875,7 @@ function mountGuidedWeek(host, requestedPage) {
     return (
       heading(14) +
       '<p class="lead">' +
-      stores[s.store] +
+      $(priceCityName({id: s.city})) + " · " + stores[s.store] +
       " · " +
       s.days.length +
       " дн. · " +
@@ -952,6 +944,7 @@ function mountGuidedWeek(host, requestedPage) {
     );
     return (
       heading(15) +
+      citySelect() +
       '<p class="lead">' +
       stores[s.store] +
       " · " +
@@ -1356,23 +1349,13 @@ function mountGuidedWeek(host, requestedPage) {
     const t = ev.target;
     if (t.id === "week-city" || t.id === "week-outlet") {
       s[t.id === "week-city" ? "city" : "outlet"] = t.value;
-      s.checked = [];
-      s.swaps = {};
       save();
       loadOutlet();
       render();
+      root.getElementById(t.id)?.focus({ preventScroll: true });
       return;
     }
     if (t.id === "tasteKind" || t.id === "tasteCuisine") {
-      if (t.id === "week-city" || t.id === "week-outlet") {
-        s[t.id === "week-city" ? "city" : "outlet"] = t.value;
-        s.checked = [];
-        s.swaps = {};
-        save();
-        loadOutlet();
-        render();
-        return;
-      }
       if (t.id === "tasteKind") {
         tasteKind = t.value;
         tasteCuisine = "";

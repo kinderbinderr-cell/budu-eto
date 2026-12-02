@@ -144,6 +144,29 @@ const base = process.argv[2] || "http://127.0.0.1:8797/";
     await page.locator("#dock").getByRole("link", {name: "Меню", exact: true}).click();
     await page.getByRole("heading", {name: "Где покупаете продукты?"}).waitFor();
     assert.equal(await page.locator('[data-v="store.five"]').getAttribute("aria-pressed"), "true");
+    // Keep an assembled basket fixed while repricing it through the visible city field.
+    await page.evaluate(() => {
+      const s = {...structuredClone(weeklyEngine.initial), active: true, page: 15,
+        store: "five", days: [0], meals: ["b"], swaps: {"0-b": "oats"}, checked: ["oats"]};
+      data.guidedWeek = s;
+      persist();
+    });
+    await page.goto(new URL("#list", base).href);
+    const city = page.locator("#week-city");
+    const amount = page.locator(".quote .big");
+    const initialTotal = await amount.innerText();
+    await city.selectOption("kazan");
+    const kazanTotal = await amount.innerText();
+    assert.notEqual(kazanTotal, initialTotal);
+    assert.deepEqual(await page.evaluate(() => data.guidedWeek.swaps), {"0-b": "oats"});
+    assert(await page.locator('[data-check="oats"]').isChecked());
+    assert(!/Снимок цены|Средняя по Москве/.test(await page.locator("main#content").innerText()));
+    await page.reload();
+    assert.equal(await city.inputValue(), "kazan");
+    assert.equal(await amount.innerText(), kazanTotal);
+    await city.selectOption("moscow");
+    assert.equal(await amount.innerText(), initialTotal);
+    assert(await page.locator('[data-check="oats"]').isChecked());
     assert.deepEqual(errors, []);
     console.log({ ...counts, legacyWeeksPreserved: true });
   } finally {
