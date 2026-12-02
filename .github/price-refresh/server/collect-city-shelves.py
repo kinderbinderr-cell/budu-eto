@@ -181,8 +181,13 @@ async def collect_city(browser, key, city, rules, args):
         print(key, "listed", len(shops), flush=True)
         for store, branch in shops.items():
             dest = folder / (store+".json")
-            if args.resume and dest.exists() and time.time()-dest.stat().st_mtime < DAY/2:
-                continue
+            if args.resume and dest.exists():
+                try:
+                    age = time.time() - json.loads(dest.read_text())["checkedAt"]/1000
+                    if -300 <= age < DAY/3:
+                        continue
+                except (OSError,ValueError,TypeError,KeyError):
+                    pass
             try:
                 shelf = await shop(page, city, rules[store], branch, args.categories)
                 write_json(dest, shelf)

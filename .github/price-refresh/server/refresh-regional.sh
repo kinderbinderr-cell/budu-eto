@@ -3,10 +3,10 @@
 set -euo pipefail
 state=${1:?supply collector state directory}
 shift
+base=$(cd "$(dirname "$0")/.." && pwd)
 cd "$state/repo"
 git fetch --quiet origin main
 git checkout --quiet --detach origin/main
-base=.github/price-refresh
 "$state/venv/bin/python" -u "$base/server/collect-city-shelves.py" --channel chrome --workers 2 --output "$state/observations" "$@"
 for attempt in 1 2 3; do
   git fetch --quiet origin main
