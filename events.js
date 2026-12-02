@@ -5,7 +5,10 @@ function render({ top = false } = {}) {
     document.body.classList.remove("in-flow", "in-setup");
     clearPerekQuote();
     main.innerHTML='<div id="guided-week"></div>';
-    mountGuidedWeek(main.firstElementChild,route==="guided-list"?15:location.hash==="#week"?14:null);
+    const menuLaunch = (!location.hash || /(?:^#|&)tgWebApp(?:Data|Version|Platform)=/.test(location.hash))
+      && new URLSearchParams(location.search).get("section") === "planner";
+    const requestedPage = route === "guided-list" ? 15 : location.hash === "#week" || menuLaunch ? 14 : null;
+    mountGuidedWeek(main.firstElementChild, requestedPage);
     if(top){window.scrollTo(0,0);main.focus({preventScroll:true});}
     tgBack();
     return;

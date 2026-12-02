@@ -363,8 +363,11 @@ function readRoute() {
   if (!h || /(?:^|&)tgWebApp(?:Data|Version|Platform)=/.test(h)) {
     const q = new URLSearchParams(location.search);
     const section = q.get("mini") === "1" ? q.get("section") : null;
-    if(section==="list" && data.guidedWeek?.active && data.guidedWeek.page>=14)return "guided-list";
-    if (["recipes","list","coupons"].includes(section)) return section;
+    if (section === "list") {
+      if (data.guidedWeek?.active) return data.guidedWeek.page >= 14 ? "guided-list" : "planner";
+      return data.quizDone ? "list" : "planner";
+    }
+    if (section === "recipes" || section === "coupons") return section;
     return section === "reminders" && data.quizDone ? "week" : "planner";
   }
   if (h === "classic-start") return data.quizDone ? "week" : "start";

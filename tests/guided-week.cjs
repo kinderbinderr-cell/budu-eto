@@ -34,6 +34,8 @@ const base = process.argv[2] || "http://127.0.0.1:8797/";
     assert.equal(await prior.evaluate(() => getFlow().who), "two");
     await prior.locator("#dock").getByRole("link", { name: "Меню", exact: true }).click();
     await priorStep.waitFor();
+    await prior.goto(new URL("?mini=1&section=list", base).href);
+    await priorStep.waitFor();
     await prior.close();
     const counts = await page.evaluate(async () => {
       const { initial, buildPlan, availableTags } = weeklyEngine;
@@ -192,6 +194,10 @@ const base = process.argv[2] || "http://127.0.0.1:8797/";
     await city.selectOption("moscow");
     assert.equal(await amount.innerText(), initialTotal);
     assert(await page.locator('[data-check="oats"]').isChecked());
+    await page.goto(new URL("?mini=1&section=planner", base).href);
+    await page.getByRole("heading", { name: "Ваше меню готово" }).waitFor();
+    await page.goto(new URL("?mini=1&section=list", base).href);
+    await page.getByRole("heading", { name: "Список покупок" }).waitFor();
     assert.deepEqual(errors, []);
     console.log({ ...counts, legacyWeeksPreserved: true });
   } finally {
