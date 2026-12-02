@@ -516,13 +516,15 @@ function mountGuidedWeek(host, requestedPage) {
     tasteLimit = 12;
     foodGroup = "all";
     swapLimit = 12;
-    if (page === 13) pinMenu(buildPlan(s));
+    const confirmedPlan = page === 13 ? buildPlan(s) : null;
+    if (confirmedPlan) pinMenu(confirmedPlan);
     s.page = page;
     if (page === 14 || page === 15 || (location.hash === "#list" && page < 14)) {
       route = page === 15 ? "guided-list" : "planner";
       history.replaceState(history.state, "", page === 15 ? "#list" : page === 14 ? "#week" : "#planner");
     }
     save();
+    if (confirmedPlan) miniStats.built(confirmedPlan);
     render();
     window.scrollTo(0, 0);
     main.focus({ preventScroll: true });

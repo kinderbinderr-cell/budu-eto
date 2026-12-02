@@ -51,11 +51,15 @@ const miniStats = (() => {
       desired = Math.max(desired, pending() ? 2 : 1);
       void flush();
     },
-    built() {
+    built(guidedPlan) {
       if (!launch || desired === 2) return;
-      const week = plan();
-      if (week?.days.length !== 7 || !week.days.every(day =>
-        day.meals.length >= 3 && day.meals.every(meal => meal.r?.id))) return;
+      if (guidedPlan) {
+        if (!guidedPlan.entries.length || !guidedPlan.entries.every(entry => entry.recipe?.id)) return;
+      } else {
+        const week = plan();
+        if (week?.days.length !== 7 || !week.days.every(day =>
+          day.meals.length >= 3 && day.meals.every(meal => meal.r?.id))) return;
+      }
       pending(true);
       desired = 2;
       void flush();
