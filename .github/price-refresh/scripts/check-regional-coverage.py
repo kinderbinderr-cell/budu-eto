@@ -1,5 +1,7 @@
 """Report expired or missing storefronts after the regular collection windows."""
+from collections import Counter
 import gzip
+import os
 import json
 from pathlib import Path
 import sys
@@ -16,6 +18,17 @@ if len(sys.argv)>2:
     collected = report["shelves"]
     updated = report.get("updated", {})
     print("New observations in this server run:",sum(map(len,updated.values())),"stores in",len(updated),"cities")
+    if path := os.environ.get("GITHUB_STEP_SUMMARY"):
+        expected = Counter(store for shelves in payload["cities"].values() for store in shelves)
+        recent = Counter(store for shelves in collected.values() for store,shelf in shelves.items()
+                         if -300000 <= now-shelf["checkedAt"] < 86400000)
+        with open(path,"a") as summary:
+            print("### Свежие витрины по сетям\n",file=summary)
+            print("| Сеть | Подтверждено сервером за сутки | Подключено |",file=summary)
+            print("| --- | ---: | ---: |",file=summary)
+            names = {store:s["name"] for shelves in payload["cities"].values() for store,s in shelves.items()}
+            for store in sorted(expected,key=names.get):
+                print(f"| {names[store]} | {recent[store]} | {expected[store]} |",file=summary)
     absent = [v["name"] for key,v in wanted.items() if not any(
         shelf["city"]==v["name"] and shelf["products"] and -300000 <= now-shelf["checkedAt"] < 86400000
         for shelf in collected.get(key,{}).values())]

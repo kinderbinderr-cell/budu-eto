@@ -35,7 +35,9 @@ def load_page(path, point):
     req = Request(ORIGIN+path, headers={"Cookie":"eda_web="+pref,"Accept-Encoding":"gzip"})
     try:
         with urlopen(req, timeout=22) as res:
-            if res.geturl() != ORIGIN+path:
+            final = urlsplit(res.geturl())
+            if (final.scheme != "https" or final.netloc != "eda.yandex.ru" or
+                    final.path.rstrip("/").casefold() != path.rstrip("/").casefold()):
                 raise ValueError("Storefront redirected")
             date = parsedate_to_datetime(res.headers["Date"]).timestamp()*1000
             reader = gzip.GzipFile(fileobj=res) if res.headers.get("Content-Encoding","").lower()=="gzip" else res
@@ -148,11 +150,31 @@ def observe_target(city,info,store,rules,point,limit):
     return regional_magnit.collect(city,info,time.time()*1000)
 
 
+def read_targets(path):
+    if path.exists():
+        return json.loads(path.read_text())
+    # Disaster recovery uses published shop coordinates only. Prices and their
+    # timestamps must always come from a new visit to the retailer.
+    url = "https://kinderbinderr-cell.github.io/budu-eto/data/city-retail.js"
+    with urlopen(url, timeout=30) as response:
+        raw = response.read(4_000_001)
+    prefix = "const cityRetailData = "
+    if len(raw)>4_000_000 or not raw.startswith(prefix.encode()):
+        raise ValueError("Invalid public storefront directory")
+    published=json.loads(raw.decode().removeprefix(prefix).strip().removesuffix(";"))
+    targets={city:{store:shelf["location"] for store,shelf in shelves.items()}
+             for city,shelves in published["cities"].items()}
+    write_json(path,targets)
+    return targets
+
+
 def run(args):
     cities=json.loads((ROOT/"retail-cities.json").read_text())
+    if args.cities and (unknown := set(args.cities)-cities.keys()):
+        raise ValueError("Unknown cities: "+", ".join(sorted(unknown)))
     rules=json.loads((ROOT/"moscow-rules.json").read_text())
     rules.update(json.loads((ROOT/"regional-retail-rules.json").read_text()))
-    seed=json.loads(args.seed.read_text())
+    seed=read_targets(args.seed)
     targets={}
     for city,shops in seed.items():
         if city not in cities:raise ValueError("Unknown city")
