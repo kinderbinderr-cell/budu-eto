@@ -1,7 +1,7 @@
 name: Update Moscow grocery prices
 on:
   schedule:
-    - cron: '23 5 * * *'
+    - cron: '23 5,13 * * *'
   workflow_dispatch:
 permissions:
   contents: write
@@ -16,6 +16,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+      - name: Check observation freshness rules
+        run: node --test .github/price-refresh/scripts/test-public-prices.mjs
       - name: Read public Moscow stores
         run: |
           base=.github/price-refresh

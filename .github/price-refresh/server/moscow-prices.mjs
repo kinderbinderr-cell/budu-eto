@@ -44,6 +44,19 @@ export function checkedShelf(config, sections, now = Date.now()) {
   return {revision:config.revision, city:"Москва", address:config.address, name:config.name, source:"Яндекс Еда", checkedAt:now,
     checkedOn:shelfDay(Math.min(...sections.map(s=>s.at))),products};
 }
+// A delayed publisher can run after midnight, before the next 07:55 Moscow collection.
+export function latestPublicShelf(config, sections, now = Date.now()) {
+  if (!Array.isArray(sections) || !sections.length) throw Error("Нет разделов витрины");
+  const times = sections.map(section => section?.at);
+  if (!times.every(Number.isFinite)) throw Error("В разделе нет времени наблюдения");
+  const first = Math.min(...times), last = Math.max(...times);
+  if (now - first >= 86400000 || last > now + 300000 || shelfDay(last) > shelfDay(now))
+    throw Error("Время наблюдений вне допустимых суток: " + new Date(first).toISOString() + " … " + new Date(last).toISOString());
+  // Collection can select a different Moscow outlet. Require all sections to match its identity.
+  const {branch, address} = sections[0];
+  if (!branch || !address) throw Error("Нет филиала или адреса");
+  return checkedShelf({...config, slug:branch, address}, sections, last);
+}
 export async function savedShelf(bucket,store) {
   const object = bucket && await bucket.get("moscow-prices/" + store);
   return object ? await object.json() : null;
