@@ -173,7 +173,22 @@ async def collect_city(browser, key, city, rules, args):
     context = await browser.new_context(locale="ru-RU", viewport={"width":1150,"height":800})
     page = await context.new_page()
     try:
-        shops = await asyncio.to_thread(discover, city, brands)
+        try:
+            shops = await asyncio.to_thread(discover, city, brands)
+        except FAILURES as exc:
+            print(key, "city directory", str(exc).splitlines()[0][:130], flush=True)
+            shops = {}
+        # The city homepage rotates its featured stores. Revisit previously
+        # linked public shops and verify today's city, branch, SKU and price again.
+        for saved in sorted(folder.glob("*.json")):
+            if saved.stem not in rules or saved.stem in shops:
+                continue
+            try:
+                previous = json.loads(saved.read_text())
+                if previous.get("source")=="Яндекс Еда" and previous.get("city")==city["name"] and previous.get("branch"):
+                    shops[saved.stem] = previous["branch"]
+            except (OSError,ValueError,TypeError):
+                continue
         if args.stores:
             shops = {k:v for k,v in shops.items() if k in args.stores}
         if args.first:
