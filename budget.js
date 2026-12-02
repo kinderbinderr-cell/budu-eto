@@ -2,7 +2,7 @@
 const budgetRange = n => Number.isInteger(n) && n>=400 && n<=150000;
 const hasBudget = s => budgetRange(s.budget) && (s.budgetChosen === true || (s.budgetChosen == null && s.budget !== 5000));
 function storeShelf(store) {
-  return typeof referenceCatalogs==="undefined" ? null : referenceCatalogs[store];
+  return typeof referenceCatalogs==="undefined" ? null : referenceCatalogs[store] || cityRetail.shelf(store);
 }
 const currentPriceCity = () => normalizePriceCity(settings().priceCity);
 function cataloguePurchase(key, g, store) {
@@ -55,7 +55,7 @@ function cityPublisher(c) {return c.source.startsWith("https://77.rosstat.gov.ru
 function storePriceNote(store,row) {
   const shelf=storeShelf(store);
   const date=shelf?.checkedOn ? displayPriceDate(shelf.checkedOn) : row.at ? new Intl.DateTimeFormat("ru-RU",{timeZone:"Europe/Moscow"}).format(new Date(row.at)) : "";
-  return "Цена магазина · "+(shelf?.name || shopName(store))+(date ? " · "+date : " · дата неизвестна");
+  return "Цена магазина · "+(shelf?.name || shopName(store))+(shelf && store.includes("/") ? " · "+shelf.address : "")+(date ? " · "+date : " · дата неизвестна");
 }
 function priceOrigin(row,store,own) {
   if(own) return storePriceNote(store,row);
@@ -97,7 +97,8 @@ function marginalCheckout(store,pantry,location) {
 function budgetScorer(s, {planning = false} = {}) {
   // Live prices arrive after the menu appears. They update checkout without silently replacing meals.
   const location=normalizePriceCity(s.priceCity), isMoscow=location.id==="moscow";
-  const stores = isMoscow ? (s.stores || []).filter(store => supportedShop(store) && (!planning || storeShelf(store))) : [];
+  const stores = isMoscow ? (s.stores || []).filter(store => supportedShop(store) && (!planning || storeShelf(store)))
+    : regionalStoreChoices(location.id,s.stores || []);
   const sources = stores.length ? stores : [null], cache = new Map();
   return (counts, pantry = {}, bought = {}, purchases = {}) => {
     const keys=new Set([...Object.keys(counts),...Object.keys(bought)]);
@@ -242,7 +243,9 @@ function budgetSource(q) {
   if(q.location) {
     const english=priceEnglish(), lang=Number(english);
     const parts=q.location.id==="russia" ? [] : [priceCityName(q.location)];
-    let remaining=q.count;
+    const shelf=storeShelf(q.store);
+    if (shelf) parts.push(shelf.name+" · "+shelf.address+" · "+shelf.source+" · "+cityPeriod(shelf.checkedOn)+" · "+q.known+(english?" items":" поз."));
+    let remaining=q.count-q.known;
     for(const [scope,source] of Object.entries(priceSources(q.location))) {
       if(!source || !q[scope]) continue;
       parts.push(source.labels[lang]+" ("+cityPeriod(source.period)+") · "+q[scope]+(english?" items":" поз."));

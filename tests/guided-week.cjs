@@ -103,7 +103,7 @@ const base = process.argv[2] || "http://127.0.0.1:8797/";
         "oats",
         75,
       );
-      check(!cityLine.fromStore, "Moscow store used for a different city");
+      check(!cityLine.fromStore || (cityLine.id.startsWith("kazan/") && storeShelf(cityLine.id).city === "Казань"), "Moscow store used for a different city");
       return { allergenCombinations: 2 ** availableTags.length, slots };
     });
     const old = await page.evaluate(() => {
@@ -160,7 +160,11 @@ const base = process.argv[2] || "http://127.0.0.1:8797/";
     assert.notEqual(kazanTotal, initialTotal);
     assert.deepEqual(await page.evaluate(() => data.guidedWeek.swaps), {"0-b": "oats"});
     assert(await page.locator('[data-check="oats"]').isChecked());
-    assert(!/Снимок цены|Средняя по Москве/.test(await page.locator("main#content").innerText()));
+    const receipt = (await page.locator(".product").allInnerTexts()).join("\n");
+    assert(!/Средняя по Москве/.test(receipt));
+    if (await page.evaluate(() => !!cityRetail.shelf("kazan/pyaterochka")?.products.oats)) {
+      assert.match(receipt, /Снимок цены[^\n]*Казань/);
+    }
     await page.reload();
     assert.equal(await city.inputValue(), "kazan");
     assert.equal(await amount.innerText(), kazanTotal);

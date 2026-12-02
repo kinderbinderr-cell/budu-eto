@@ -494,7 +494,7 @@ function weekPage() {
   const nutrition=data.mode==="personal" || activePortionTargets(s) ? `<button class="macro-link" type="button" data-action="nutrition">${icon("fire",16)} ${p.pairMisses[day]>0?"КБЖУ вне диапазона":"КБЖУ дня"}</button>`:"";
   return `<div class="wrap page week-first"><div class="week-title"><h1>Меню недели</h1><span>${household(s)}</span></div><div class="guided-entry"><a class="btn outline" href="#planner">${data.guidedWeek?"Открыть мою подборку":"Подобрать меню по магазину и вкусам"}</a></div>${calendar(p,kitchen)}
     <details class="week-spending"><summary><strong>Корзина ≈ <span data-purchase-total>${money(q.cents/100)}</span></strong><span data-quick-balance>${budgetBalance(s,q)}</span><b data-budget-details>${hasBudget(s)&&q.cents>s.budget*100?"Посмотреть замены":"Подробнее"}</b></summary>
-    ${budgetPanel(p,q)}${!q.location && s.stores?.length?'<section id="price-area"></section>':""}</details>
+    ${budgetPanel(p,q)}${hasCityShops(settings().priceCity) && s.stores?.length?'<section id="price-area"></section>':""}</details>
     <div class="week-body"><section class="mealsection"><div class="menu-heading"><h2>${dayName(day)}, ${dateText(dateAt(day),{day:"numeric",month:"short"})}</h2>${nutrition}</div>
     ${day===0?openingPrepNote(kitchen[0]):""}<div class="meal-grid">${servingSlots(meals).map(slot=>mealCard(meals[slot],slot)).join("")}</div>
     <div class="week-next">${button("Что готовить","prep-day","soft","pot")}${button("Открыть покупки","list","primary","bag")}</div>
@@ -793,7 +793,7 @@ function groceries() {
   const groups = groceryGroups(p),
     all = groups.flatMap((x) => x.items),
     todo = all.filter(x=>outstandingGrams(weekData(),x.k,x.g)>0);
-  const storeMode=data.shoppingMode==="store", shelfDetails=q.location?"":'<section id="price-area"></section>';
+  const storeMode=data.shoppingMode==="store", shelfDetails=!hasCityShops(settings().priceCity)?"":'<section id="price-area"></section>';
   const top=`<div class="wrap inner-page listpage"><div class="view-title"><div><h1>Список продуктов</h1><p>${storeMode?"Отмечайте продукты, когда кладёте их в корзину.":"Поставьте галочку, если продукта хватает. Если есть только часть, укажите остаток."}</p></div></div><div class="shopping-period">${weekControls()}</div>
     <div class="seg shopping-switch">${choiceChip("shopping-mode","home","Проверить дома",!storeMode)}${choiceChip("shopping-mode","store","В магазине",storeMode)}</div>`;
   if(storeMode) return top+shopRows(groups,p,q)+'<details class="week-spending"><summary>Бюджет и цены</summary>'+budgetPanel(p,q)+shelfDetails+'</details></div>';

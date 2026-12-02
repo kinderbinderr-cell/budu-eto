@@ -208,8 +208,8 @@ function startChoiceRow(f) {
 function storeQuestion() {
   return startChoiceRow(flow) + budgetFields(flowPortions(flow),flow.budget,"flow",flow.priceCity) +
     sweetEntry(flowProfile(flow),"flow") +
-    `<div data-flow-stores ${moscowPrices(flow.priceCity)?"":"hidden"}><h2 class="budget-shop-title">Где покупаете продукты?</h2>` +
-    shopPicker(flow.stores, "flow-store") +
+    `<div data-flow-stores ${hasCityShops(flow.priceCity)?"":"hidden"}><h2 class="budget-shop-title">Где покупаете продукты?</h2>` +
+    shopPicker(flow.stores, "flow-store", normalizePriceCity(flow.priceCity)) +
     '<p class="flow-hint">Можно пропустить и выбрать магазины позже в списке продуктов.</p></div>';
 }
 function flowProgress(stage, className) {
@@ -321,7 +321,7 @@ function handleFlowAction(action, value, el) {
     if (action === "flow-rhythm")
       f.cook = value === "daily" ? [0, 1, 2, 3, 4, 5, 6] : [0, 2, 4, 6];
     if (action === "flow-day") f.cook = toggleValue(f.cook, Number(value));
-    if (action === "flow-store") f.stores = toggleShop(f.stores, value);
+    if (action === "flow-store") f.stores = toggleShop(f.stores, value, normalizePriceCity(f.priceCity));
     if (action === "flow-count") {
       const k = el.dataset.key;
       f[k] = Math.max(

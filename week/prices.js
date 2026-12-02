@@ -3,6 +3,7 @@ const weeklyPrices = (() => {
   const stores = {
     magnit: "Магнит",
     five: "Пятёрочка",
+    razdva: "Раз Два",
     cross: "Перекрёсток",
     vkus: "ВкусВилл",
     globus: "Глобус",
@@ -27,7 +28,10 @@ const weeklyPrices = (() => {
     requests = new Map(),
     cache = new Map();
   function storeId(s) {
-    if (s.city !== "moscow") return null;
+    if (s.city !== "moscow") {
+      const chain = {cross:"perekrestok",five:"pyaterochka"}[s.store] || "eda_" + s.store;
+      return cityRetail.id(s.city,chain);
+    }
     if (s.store === "magnit") {
       if (Object.hasOwn(shopLocations, s.outlet)) return s.outlet;
       return storeShelf("eda_magnit") ? "eda_magnit" : "771766";

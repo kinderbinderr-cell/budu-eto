@@ -649,6 +649,11 @@ sheet.addEventListener("submit",e=>{
   persist();dismissSheet();render();
   notify(priceEnglish()?"Budget and city saved":"Бюджет и город сохранены");
 });
+function refreshCityShopPicker(form,city) {
+  const wrapper=form.querySelector("[data-flow-stores]");
+  wrapper.hidden=!hasCityShops(city);
+  wrapper.querySelector(".shop-list").outerHTML=shopPicker(getFlow().stores,"flow-store",city);
+}
 document.addEventListener("change",e=>{
   if(e.target.name!=="price-city") return;
   const box=e.target.closest(".budget-fields");
@@ -663,7 +668,7 @@ document.addEventListener("change",e=>{
   if(!custom.hidden) updateCitySuggestions(box,name.value);
   const form=box.closest("#flow-form");
   if(form){
-    form.querySelector("[data-flow-stores]").hidden=selected.id!=="moscow";
+    refreshCityShopPicker(form,selected);
     getFlow().priceCity=city;
     rememberFlow();
   }else if(openInfo?.kind==="budget-edit") openInfo.priceCity=city;
@@ -676,7 +681,7 @@ document.addEventListener("input",e=>{
     updateCitySuggestions(box,e.target.value);
     const form=box.closest("#flow-form");
     if(form){
-      form.querySelector("[data-flow-stores]").hidden=city.id!=="moscow";
+      refreshCityShopPicker(form,city);
       getFlow().priceCity.name=e.target.value;
       rememberFlow();
     }else if(openInfo?.kind==="budget-edit") openInfo.priceCity.name=e.target.value;

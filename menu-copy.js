@@ -44,7 +44,7 @@ function copyProfile(raw) {
   requireCopy(Number.isInteger(profile.adults) && profile.adults>=1 && profile.adults<=12 && Number.isInteger(profile.small) && profile.small<=8);
   requireCopy(["auto","portion","own"].includes(profile.targetMode) && ["balanced","protein"].includes(profile.ratio) &&
     ["male","female"].includes(profile.sex) && Object.hasOwn(diets,profile.diet) && [1.2,1.4,1.6,"1.2","1.4","1.6"].includes(profile.activity));
-  requireCopy(validCopyList(profile.cook,copyDay,7) && validCopyList(profile.stores,supportedShop,20) &&
+  requireCopy(validCopyList(profile.cook,copyDay,7) && validCopyList(profile.stores,savedShop,20) &&
     validCopyList(profile.equipment,k=>Object.hasOwn(gear,k),3) && validCopyList(profile.cuisines,copyToken) &&
     validCopyList(profile.likes,copyToken) && validCopyList(profile.exclude,k=>Object.hasOwn(allergens,k)||Object.hasOwn(FOOD,k)) &&
     copyMap(profile.votes,copyToken,v=>[-1,0,1].includes(v)));
@@ -97,7 +97,7 @@ function copyWeekRecord(raw) {
   if(raw.purchases!=null){
     requireCopy(copyMap(raw.purchases,k=>Object.hasOwn(FOOD,k),p=>copyObject(p) && copyNumber(p.grams,0.001) &&
       copyNumber(p.weight,0.001) && Number.isSafeInteger(p.cents) && copyNumber(p.cents) &&
-      (p.source==null || (typeof p.source==="string" && p.source.length<=256)) && typeof p.weightSale==="boolean" && (p.store===null||supportedShop(p.store)) && typeof p.label==="string" && p.label.length<=160));
+      (p.source==null || (typeof p.source==="string" && p.source.length<=256)) && typeof p.weightSale==="boolean" && (p.store===null||savedShop(p.store)) && typeof p.label==="string" && p.label.length<=160));
     for(const [k,p] of Object.entries(raw.purchases))requireCopy(r.cart?.[k]===p.grams);
     r.purchases=raw.purchases;
   }

@@ -1,0 +1,227 @@
+{
+  "shops": {
+    "beloyarsky": {
+      "code": "867051",
+      "fias": "db0b028c-2da0-4fb9-af00-6fed7a7644a0",
+      "address": "Белоярский, улица Лысюка, 2"
+    }
+  },
+  "goods": {
+    "oats": {
+      "path": "/product/1000142900-khlopya_ovsyanye_magnit_ekstra_400g",
+      "unit": "pack",
+      "packLabel": "400 г",
+      "grams": 400
+    },
+    "apple": {
+      "path": "/product/1444282005-yabloki_golden",
+      "unit": "kg",
+      "packLabel": "1 кг, на развес",
+      "grams": 1000
+    },
+    "buck": {
+      "path": "/product/3152910002-krupa_grechnevaya_1_sort_fasovannaya_800g",
+      "unit": "pack",
+      "packLabel": "800 г",
+      "grams": 800
+    },
+    "lentil": {
+      "path": "/product/1342500003-chechevitsa_krasnaya_mistral_kolotaya_persidskaya_450g",
+      "unit": "pack",
+      "packLabel": "450 г",
+      "grams": 450
+    },
+    "banana": {
+      "path": "/product/9072651501-banany",
+      "unit": "kg",
+      "packLabel": "1 кг, на развес",
+      "grams": 1000
+    },
+    "rice": {
+      "path": "/product/2400008529-ris_kruglozernyy_natsional_krasnodarskiy_900g",
+      "unit": "pack",
+      "packLabel": "900 г",
+      "grams": 900
+    },
+    "bread": {
+      "path": "/product/1000295812-khleb_tselnozernovoy_rzhanoy_v_narezke_0_25_kg_polietilenovaya_upakovka_donskie_pekarnye_traditsii_o",
+      "unit": "pack",
+      "packLabel": "250 г",
+      "grams": 250
+    },
+    "potato": {
+      "path": "/product/1000302470-kartofel_krasnyy_mytyy_1kg_v_neupakovan_melenskiy_kartofel_ooo_15",
+      "unit": "kg",
+      "packLabel": "1 кг, на развес",
+      "grams": 1000
+    },
+    "pasta": {
+      "path": "/product/1319600011-makarony_makfa_spirali_450g",
+      "unit": "pack",
+      "packLabel": "450 г",
+      "grams": 450
+    },
+    "carrot": {
+      "path": "/product/9072651201-morkov",
+      "unit": "kg",
+      "packLabel": "1 кг, на развес",
+      "grams": 1000
+    },
+    "tomato": {
+      "path": "/product/9009072607-tomaty_cherri_250g",
+      "unit": "pack",
+      "packLabel": "250 г",
+      "grams": 250
+    },
+    "cucumber": {
+      "path": "/product/1000227406-ogurtsy_korotkoplodnye_teplichnye_450g",
+      "unit": "pack",
+      "packLabel": "450 г",
+      "grams": 450
+    },
+    "zucchini": {
+      "path": "/product/3412080003-kabachki",
+      "unit": "kg",
+      "packLabel": "1 кг, на развес",
+      "grams": 1000
+    },
+    "onion": {
+      "path": "/product/9072651204-luk_repchatyy",
+      "unit": "kg",
+      "packLabel": "1 кг, на развес",
+      "grams": 1000
+    },
+    "cabbage": {
+      "path": "/product/9072651205-kapusta_belokochannaya_1kg",
+      "unit": "kg",
+      "packLabel": "1 кг, на развес",
+      "grams": 1000
+    },
+    "paste": {
+      "path": "/product/1000135455-tomatnaya_pasta_kukhmaster_270g",
+      "unit": "pack",
+      "packLabel": "270 г",
+      "grams": 270
+    },
+    "curd": {
+      "path": "/product/1000091079-korovka_iz_korenovki_tvorog_5_180g_fl_p_kmkk_12",
+      "unit": "pack",
+      "packLabel": "180 г",
+      "grams": 180
+    },
+    "egg": {
+      "path": "/product/2047000014-yaytso_kurinoe_stolovoe_so_10sht",
+      "unit": "pack",
+      "packLabel": "10 шт · расчёт по 50 г съедобной части на яйцо",
+      "grams": 500
+    },
+    "milk": {
+      "path": "/product/1000091750-moloko_vkusnoteevo_ultrapasterizovannoe_3_2_900g",
+      "unit": "pack",
+      "packLabel": "900 г",
+      "grams": 900
+    },
+    "yogurt": {
+      "path": "/product/1000175792-yogurt_savushkin_grecheskiy_2_140g",
+      "unit": "pack",
+      "packLabel": "140 г",
+      "grams": 140
+    },
+    "fish": {
+      "path": "/product/1000200904-file_mintaya_s_m_400g_v_u_6",
+      "unit": "pack",
+      "packLabel": "400 г",
+      "grams": 400
+    },
+    "dill": {
+      "path": "/product/3412080023-ukrop_50g",
+      "unit": "pack",
+      "packLabel": "50 г",
+      "grams": 50
+    },
+    "orzo": {
+      "path": "/product/1000390749-barilla_makaron_izd_risoni_v_s_450g_k_up",
+      "unit": "pack",
+      "packLabel": "450 г",
+      "grams": 450
+    },
+    "raspberry": {
+      "path": "/product/1000313258-premiere_of_taste_malina_zamor_300g_d_p_10",
+      "unit": "pack",
+      "packLabel": "300 г",
+      "grams": 300
+    },
+    "flour": {
+      "path": "/product/1399600212-muka_pshenichnaya_makfa_1kg",
+      "unit": "pack",
+      "packLabel": "1000 г",
+      "grams": 1000
+    },
+    "salmon": {
+      "path": "/product/1000139546-losos_semga_file_kusok_na_kozhe_morozhenyy_500g_polietilenovyy_paket_ppk_garant_ooo_20",
+      "unit": "pack",
+      "packLabel": "500 г",
+      "grams": 500
+    },
+    "parsley": {
+      "path": "/product/1000198549-petrushka-m-svezhest-100g",
+      "unit": "pack",
+      "packLabel": "100 г",
+      "grams": 100
+    },
+    "mushroom": {
+      "path": "/product/1446000001-griby_shampinony_250g",
+      "unit": "pack",
+      "packLabel": "250 г",
+      "grams": 250
+    },
+    "pumpkin": {
+      "path": "/product/9072651208-tykva_batternat_1kg",
+      "unit": "kg",
+      "packLabel": "1 кг, на развес",
+      "grams": 1000
+    },
+    "lemon": {
+      "path": "/product/9072651504-limony",
+      "unit": "kg",
+      "packLabel": "1 кг, на развес",
+      "grams": 1000
+    },
+    "garlic": {
+      "path": "/product/3412060011-chesnok",
+      "unit": "kg",
+      "packLabel": "1 кг, на развес",
+      "grams": 1000
+    },
+    "paprika": {
+      "path": "/product/1000108492-kotanyi_paprika_perets_krasnyy_molotyy_25g_kotani_25",
+      "unit": "pack",
+      "packLabel": "25 г",
+      "grams": 25
+    },
+    "mustard": {
+      "path": "/product/1799900191-gorchitsa_russkaya_makheev_140g",
+      "unit": "pack",
+      "packLabel": "140 г",
+      "grams": 140
+    },
+    "butter": {
+      "path": "/product/1855599922-magnit_maslo_traditsionnoe_v_s_82_5_gost_180g_12",
+      "unit": "pack",
+      "packLabel": "180 г",
+      "grams": 180
+    },
+    "cinnamon": {
+      "path": "/product/1000122595-kotanyi_koritsa_molotaya_25g_kotani_25",
+      "unit": "pack",
+      "packLabel": "25 г",
+      "grams": 25
+    },
+    "salt": {
+      "path": "/product/3367460002-sol_povarennaya_pishchevaya_1kg",
+      "unit": "pack",
+      "packLabel": "1000 г",
+      "grams": 1000
+    }
+  }
+}

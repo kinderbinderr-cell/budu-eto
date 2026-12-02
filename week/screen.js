@@ -114,14 +114,16 @@ function mountGuidedWeek(host, requestedPage) {
       citySelect() +
       '<div class="tilegrid stores">' +
       Object.entries(stores)
+        .filter(([id]) => id !== "razdva" || s.store === id || weeklyPrices.storeId({...s,store:id}))
+        .sort(([a],[b]) => s.city === "moscow" ? 0 : Number(!!weeklyPrices.storeId({...s,store:b})) - Number(!!weeklyPrices.storeId({...s,store:a})))
         .map(([v, title]) =>
           tile(
             "single",
             "store." + v,
             title,
             v === s.store,
-            "",
-            ["globus", "tvoydom"].includes(v)
+            s.city === "moscow" && v !== "razdva" ? "" : weeklyPrices.storeId({...s,store:v}) ? "Цены филиала" : "Средние и оценки",
+            ["globus", "tvoydom", "razdva"].includes(v)
               ? fig("bag")
               : '<img alt="" src="week/stores/' + v + '.png">',
             "store",

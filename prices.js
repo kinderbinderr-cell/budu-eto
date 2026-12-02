@@ -34,9 +34,11 @@ if (typeof referenceCatalogs !== "undefined") {
     if (!catalogShops[id]) catalogShops[id] = {name:shelf.name, caption:"Москва · Яндекс Еда", reference:true};
   }
 }
-const shopName = (id) => catalogShops[id]?.name || "Магнит";
+const shopName = (id) => catalogShops[id]?.name || cityRetail.shelf(id)?.name || "Магнит";
 const shopCaption = (id) =>
+  (cityRetail.shelf(id)?.address ? cityRetail.shelf(id).address+" · "+cityRetail.shelf(id).source : "") ||
   (catalogShops[id]?.reference && typeof referenceCatalogs!=="undefined" && referenceCatalogs[id]?.address ? referenceCatalogs[id].address+" · Яндекс Еда" : catalogShops[id]?.caption) || shopLocations[id] || "";
+const savedShop = (id) => supportedShop(id) || id === "eda_razdva" || cityRetail.recognizes(id);
 const supportedShop = (id) =>
   Object.hasOwn(catalogShops, id) || Object.hasOwn(shopLocations, id);
 const rubles = (n) =>
@@ -44,7 +46,20 @@ const rubles = (n) =>
     minimumFractionDigits: 0,
     maximumFractionDigits: 2,
   }) + " ₽";
-function shopPicker(selected, action) {
+function regionalChain(store) {
+  return Object.hasOwn(shopLocations, store) ? "eda_magnit" : ({vv:"eda_vkus",globus:"eda_globus"})[store] || store;
+}
+function regionalStoreChoices(city, selected) {
+  return [...new Set(selected.map(store => {
+    if (store.includes("/")) return store.startsWith(city+"/") && cityRetail.shelf(store) ? store : null;
+    return cityRetail.id(city, regionalChain(store));
+  }).filter(Boolean))];
+}
+function hasCityShops(city) {
+  const id = normalizePriceCity(city).id;
+  return id === "moscow" || cityRetail.chains(id).length > 0;
+}
+function shopPicker(selected, action, city = currentPriceCity()) {
   const outlet =
     selected.find((k) => Object.hasOwn(shopLocations, k)) || outletChoice;
   const tile = (id, name, caption, checked) =>
@@ -56,6 +71,13 @@ function shopPicker(selected, action) {
       checked,
       `<i class="choice-icon">${icon("bag", 22)}</i>`,
     );
+  if (city.id !== "moscow") {
+    const active = regionalStoreChoices(city.id, selected);
+    return '<div class="shop-list">'+cityRetail.chains(city.id).map(chain=>{
+      const id=cityRetail.id(city.id,chain);
+      return tile(chain, $(shopName(id)), $(shopCaption(id)), active.includes(id));
+    }).join("")+'</div>';
+  }
   const catalogTile = (id) =>
     tile(id, shopName(id), shopCaption(id), selected.includes(id));
   return `<div class="shop-list">${Object.keys(catalogShops).filter(id=>catalogShops[id].reference).map(catalogTile).join("")}
@@ -77,7 +99,11 @@ function shopPicker(selected, action) {
       .map(catalogTile)
       .join("")}</div>`;
 }
-function toggleShop(list, value) {
+function toggleShop(list, value, city = currentPriceCity()) {
+  if (city.id !== "moscow" && cityRetail.id(city.id, value)) {
+    const matches = saved => regionalChain(saved) === value || saved === city.id + "/" + value;
+    return list.some(matches) ? list.filter(saved => !matches(saved)) : [...list, value];
+  }
   if (Object.hasOwn(catalogShops, value)) return toggleValue(list, value);
   if (value !== "magnit") return list;
   const other = list.filter((k) => !Object.hasOwn(shopLocations, k));
@@ -285,9 +311,11 @@ function quoteInfo(store, items) {
 }
 function drawQuotes() {
   const host = document.getElementById("price-area");
-  if (!host || !moscowPrices(settings().priceCity)) return;
+  if (!host || !hasCityShops(settings().priceCity)) return;
   refreshShoppingEstimate();
-  const stores = (settings().stores || []).filter(supportedShop);
+  const selected = settings().stores || [];
+  const city = currentPriceCity();
+  const stores = city.id === "moscow" ? selected.filter(supportedShop) : regionalStoreChoices(city.id, selected);
   if (!stores.length) {
     host.innerHTML = `<div class="price-head"><h2>Цены в магазинах</h2>${button("Выбрать магазины", "shops", "soft", "bag")}</div>`;
     return;
@@ -317,7 +345,7 @@ function drawQuotes() {
     return;
   }
   host.innerHTML =
-    `<div class="price-head"><h2>Цены в магазинах</h2><div class="price-tools"><button class="link" type="button" data-action="shops">Выбрать магазины</button>${stores.some(id => !catalogShops[id]?.reference) ? '<button class="link" type="button" data-action="retry-prices">Обновить</button>' : ""}</div></div>` +
+    `<div class="price-head"><h2>Цены в магазинах</h2><div class="price-tools"><button class="link" type="button" data-action="shops">Выбрать магазины</button>${stores.some(id => !storeShelf(id) && !catalogShops[id]?.reference) ? '<button class="link" type="button" data-action="retry-prices">Обновить</button>' : ""}</div></div>` +
     stores
       .map((k) => {
         if (storeShelf(k))
@@ -366,7 +394,8 @@ async function quoteQueue(jobs, epoch) {
 function mountQuotes() {
   clearTimeout(priceTimer);
   void updatePerekQuote();
-  if (!moscowPrices(settings().priceCity) || !document.getElementById("price-area")) return;
+  if (!document.getElementById("price-area")) return;
+  if (!moscowPrices(settings().priceCity)) { drawQuotes(); return; }
   const stores = settings().stores || [],
     keys = requiredItems().map((x) => x.key),
     jobs = [];
