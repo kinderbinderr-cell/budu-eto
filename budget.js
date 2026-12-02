@@ -244,7 +244,7 @@ function budgetSource(q) {
     const english=priceEnglish(), lang=Number(english);
     const parts=q.location.id==="russia" ? [] : [priceCityName(q.location)];
     const shelf=storeShelf(q.store);
-    if (shelf) parts.push(shelf.name+" · "+shelf.address+" · "+shelf.source+" · "+cityPeriod(shelf.checkedOn)+" · "+q.known+(english?" items":" поз."));
+    if (shelf) parts.push(shelf.name+" · "+shelf.address+(shelf.source!==shelf.name ? " · "+shelf.source : "")+" · "+cityPeriod(shelf.checkedOn)+" · "+q.known+(english?" items":" поз."));
     let remaining=q.count-q.known;
     for(const [scope,source] of Object.entries(priceSources(q.location))) {
       if(!source || !q[scope]) continue;
@@ -252,7 +252,7 @@ function budgetSource(q) {
       remaining-=q[scope];
     }
     if(remaining) parts.push((english?"Budu Eto estimates · ":"Оценка «Буду это» · ")+remaining+(english?" items":" поз."));
-    return parts.join(". ")+(english?". Includes full pack sizes, excludes delivery.":". С учётом фасовки, без доставки.");
+    return parts.map(part=>part.replace(/\.$/,"")).join(". ")+(english?". Includes full pack sizes, excludes delivery.":". С учётом фасовки, без доставки.");
   }
   if (priceEnglish()) {
     const estimated = q.count - q.known - q.benchmark - (q.city || 0);

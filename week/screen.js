@@ -108,7 +108,7 @@ function mountGuidedWeek(host, requestedPage) {
       ? "Собственная онлайн-витрина Твоего Дома. Московский каталог Яндекс Еды пока не подтверждён."
       : s.city === "moscow" && s.store === "svetofor"
       ? "Московский каталог Яндекс Еды пока не подтверждён. Для расчёта используем средние цены и оценки."
-      : shelf ? shopCaption(shelf)
+      : shelf ? shopCaption(shelf) + (storeShelf(shelf)?.source === "Магнит" ? ". На сайте Магнита выберите этот филиал, чтобы увидеть его цены." : "")
       : priceCityHint({id: s.city}) + ". Для продуктов без наблюдений используем доступную оценку.";
     return (
       citySelect() +
