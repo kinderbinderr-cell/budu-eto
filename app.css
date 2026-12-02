@@ -2066,3 +2066,8 @@ button:active:not(:disabled) {
 .resume-draft h1{margin:0}
 .resume-draft .btn{display:flex;width:fit-content;margin-top:8px}
 @media(max-width:650px){.offer-checkout{bottom:calc(52px + max(5px,var(--mini-bottom,env(safe-area-inset-bottom,0px))));gap:6px}.offer-checkout strong{font-size:14px}.offer-checkout .btn{padding:8px 12px;min-height:44px}}
+
+body.guided-week{background:#e8eae1;padding-bottom:0}
+.guided-week #top{display:none}
+.guided-week #content{display:block;padding:0}
+.guided-entry{margin:8px 0 16px}

@@ -1,0 +1,49 @@
+body { --dock-space: calc(60px + var(--mini-bottom, env(safe-area-inset-bottom, 0px))); }
+body:not(.in-setup) { padding-bottom: var(--dock-space); }
+html { scroll-padding-bottom: 65px; }
+body:not(.in-setup) .desktopnav { display: none; }
+body:not(.in-setup) #dock {
+  display: flex;
+  position: fixed;
+  z-index: 4;
+  inset: auto var(--mini-right, 0px) 0 var(--mini-left, 0px);
+  height: var(--dock-space);
+  box-sizing: border-box;
+  width: min(100%, 540px);
+  max-width: calc(100% - var(--mini-left, 0px) - var(--mini-right, 0px));
+  margin-inline: auto;
+  padding: 4px 8px calc(5px + var(--mini-bottom, env(safe-area-inset-bottom, 0px)));
+  border: 1px solid #d5dacd;
+  border-bottom: 0;
+  background: #fafbf7;
+}
+#dock a {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  color: #536253;
+  border-radius: 9px;
+  font: 500 12px/1.2 Golos, system-ui, sans-serif;
+  text-decoration: none;
+}
+#dock a[aria-current="page"] { color: #204d38; font-weight: 700; }
+#dock a[aria-current="page"] svg {
+  background: #e4ecd8;
+  box-sizing: content-box;
+  padding: 2px 13px;
+  margin: -2px -13px;
+  border-radius: 12px;
+}
+#dock a:focus-visible { outline: 2px solid #204d38; outline-offset: -2px; }
+@media (hover: hover) { #dock a:hover { background: #eef2e8; } }
+@media (min-width: 541px) {
+  #dock { border-radius: 16px 16px 0 0; box-shadow: 0 -3px 14px rgb(34 54 41 / 7%); }
+}
+@media (max-width: 540px) {
+  body:not(.in-setup) #dock { border-inline: 0; }
+}

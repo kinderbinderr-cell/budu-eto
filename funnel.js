@@ -217,7 +217,7 @@ function flowProgress(stage, className) {
 }
 function flowHeader() {
   const first = getFlow().stage === 0;
-  document.getElementById("dock").innerHTML = "";
+  document.getElementById("dock").innerHTML = navHTML(true);
   document.getElementById("top").innerHTML =
     `<div class="bar wrap"><span class="brand">${brandMark()}</span><span class="flow-position">${first ? "Шаг 1 из 4" : "Меню на неделю"}</span></div>${first ? flowProgress(0, "welcome-progress") : ""}`;
 }
@@ -250,7 +250,7 @@ function funnelPage() {
   const taste = s === 2 ? tasteReadiness(tasteContext()) : null;
   const submit = ["Дальше", "К выбору блюд", "Дальше", "Собрать моё меню"][s];
   return `<div class="flow-shell ${first ? "welcome-step" : s === 2 ? "tasting-step" : ""}">${visual}<section class="flow-form">${progress}
-    <form id="flow-form">${heading}<div class="flow-options">${[peopleQuestion, timeQuestion, flavorQuestion, storeQuestion][s]()}</div>
+    ${first ? '<a class="btn outline" href="#planner">Подобрать меню по магазину и вкусам</a>' : ""}<form id="flow-form">${heading}<div class="flow-options">${[peopleQuestion, timeQuestion, flavorQuestion, storeQuestion][s]()}</div>
     <p id="flow-error" role="alert"></p><div class="flow-footer">${s > 0 ? iconBtn("left", "Назад", "flow-back") : ""}<button class="btn primary" type="submit" ${taste ? 'aria-describedby="taste-progress"' + (!taste.complete ? ' disabled' : '') : ""}>${submit} ${icon("arrow", 19)}</button></div></form>
     ${first ? '<button class="link welcome-restore" type="button" data-action="copy-restore">Восстановить из копии</button>' : ""}
   </section></div>`;

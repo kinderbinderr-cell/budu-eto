@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import {readFile} from "node:fs/promises";
 import {latestPublicShelf} from "../server/moscow-prices.mjs";
 
 const at = Date.parse("2026-12-01T07:55:00+03:00");
@@ -34,4 +35,23 @@ test("a partial outlet omits ingredients in unread categories", ()=>{
   assert.deepEqual(Object.keys(latestPublicShelf(partial,one,at+1000).products),["oats"]);
   assert.throws(()=>latestPublicShelf(partial,[{...one[0],id:"unknown"}],at+1000));
   assert.throws(()=>latestPublicShelf({...partial,categories:{...config.categories,c:"В"}},one,at+1000));
+});
+
+test("recipe ingredients exclude incompatible products, including fallback offers", async () => {
+  const rules = JSON.parse(await readFile(new URL("../server/moscow-rules.json", import.meta.url), "utf8"));
+  const incompatible = {
+    milk: /сухое|сгущ[её]н/i,
+    cannedBeef: /для тушения|охлажд[её]н/i,
+    vermicelli: /фунчоз|бобовая|рисовая/i,
+    potato: /по-деревенски|со специями/i,
+    carrot: /отварная|по-корейски/i,
+    cod: /в желе/i,
+    pikeperch: /в желе/i,
+  };
+  for (const store of Object.values(rules)) {
+    for (const [ingredient, pattern] of Object.entries(incompatible)) {
+      for (const rule of store.goods[ingredient] || [])
+        assert.doesNotMatch(rule.title, pattern, store.name + " / " + ingredient + " / " + rule.title);
+    }
+  }
 });

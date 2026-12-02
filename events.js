@@ -1,4 +1,15 @@
 function render({ top = false } = {}) {
+  const guided = route==="planner" || route==="guided-list";
+  document.body.classList.toggle("guided-week",guided);
+  if(guided){
+    document.body.classList.remove("in-flow", "in-setup");
+    clearPerekQuote();
+    main.innerHTML='<div id="guided-week"></div>';
+    mountGuidedWeek(main.firstElementChild,route==="guided-list"?15:location.hash==="#week"?14:null);
+    if(top){window.scrollTo(0,0);main.focus({preventScroll:true});}
+    tgBack();
+    return;
+  }
   rememberMenuView();
   header();
   main.innerHTML =
@@ -55,6 +66,14 @@ function markFavorite(id) {
   data.favorites = saved
     ? data.favorites.filter((x) => x !== id)
     : [...data.favorites, id];
+  if(data.guidedWeek){
+    const week=data.guidedWeek;
+    week.favorites=week.favorites.filter(item=>item!==id);
+    if(!saved){
+      week.favorites.push(id);
+      week.skipped=week.skipped.filter(item=>item!==id);
+    }
+  }
   persist();
   render();
   if (sheet.open && openInfo?.kind === "recipe") {
@@ -780,6 +799,7 @@ addEventListener("popstate", () => {
 addEventListener("hashchange", () => {
   const next = readRoute();
   if (next !== route) {
+    if (["recipes", "coupons"].includes(next)) main.firstElementChild?.remember?.();
     if (sheet.open) dismissSheet(false);
     if (next !== "settings") draft = null;
     route = next;
@@ -792,6 +812,7 @@ function appBack() {
     dismissSheet();
     return;
   }
+  if(route==="planner" || route==="guided-list"){main.firstElementChild?.goBack();return;}
   if (route === "start" && getFlow().stage > 0) {
     previousFlowStep();
     return;

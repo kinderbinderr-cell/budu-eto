@@ -239,6 +239,7 @@ function applyMenuCopy(info) {
   if(info.copy.forecast)prepForecasts[boundary]=info.copy.forecast;else delete prepForecasts[boundary];
   const next={...current,prepForecasts,savedWeeks,portionPolicies,mode,[mode]:profile,quizDone:true,quizRun:revision,weeks:records,
     menuCopies:{...current.menuCopies,[mode]:{revision,signature,plans}}};
+  if(next.guidedWeek)next.guidedWeek={...next.guidedWeek,active:false};
   // A single atomic write also covers the concrete meals. On quota failure the existing menu stays intact.
   try{localStorage.setItem(key,JSON.stringify(next));}
   catch{throw Error("На устройстве не удалось сохранить копию. Освободите место и попробуйте ещё раз.");}

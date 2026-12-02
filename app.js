@@ -347,7 +347,7 @@ function rememberMenuView(){
   try{localStorage.setItem(viewKey,JSON.stringify(view));}catch{}
 }
 function restoreMenuView(initialRoute){
-  if(!data.quizDone)return initialRoute;
+  if(!data.quizDone || ["planner","guided-list"].includes(initialRoute))return initialRoute;
   try{
     const view=JSON.parse(localStorage.getItem(viewKey));
     if(!view || view.mode!==data.mode || view.run!==data.quizRun || view.anchor!==localDayKey(startDate(settings())))return initialRoute;
@@ -358,13 +358,21 @@ function restoreMenuView(initialRoute){
     return (!hash || /(?:^|&)tgWebApp(?:Data|Version|Platform)=/.test(hash)) && !new URLSearchParams(location.search).has("section")?view.route:initialRoute;
   }catch{return initialRoute;}
 }
+function defaultPlanner() {
+  return !data.quizDone && !(getFlow().stage || getFlow().who) && data.guidedWeek?.active !== false;
+}
 function readRoute() {
   const h = location.hash.slice(1);
   if (!h || /(?:^|&)tgWebApp(?:Data|Version|Platform)=/.test(h)) {
     const q = new URLSearchParams(location.search);
     const section = q.get("mini") === "1" ? q.get("section") : null;
+    if(section==="list" && data.guidedWeek?.active && data.guidedWeek.page>=14)return "guided-list";
     if (["recipes","list","coupons"].includes(section)) return section;
+    if(!section && (data.guidedWeek?.active || defaultPlanner()))return "planner";
   }
+  if(h==="planner")return "planner";
+  if(data.guidedWeek?.active && (h==="week" || h==="list"))
+    return h==="list" && data.guidedWeek.page>=14?"guided-list":"planner";
   if (!data.quizDone && (!h || h==="start" || /tgWebApp/.test(h)))
     return "start";
   if (h === "coupons" || h === "recipes" || h === "list" || h === "settings" || h === "tastes")
@@ -389,13 +397,21 @@ function button(text, act, variant = "primary", name = "", attributes = "") {
 function iconBtn(name, label, act, attr = "") {
   return `<button class="iconbtn" type="button" data-action="${act}" aria-label="${$(label)}" title="${$(label)}" ${attr}>${icon(name, 19)}</button>`;
 }
-function navHTML(mobile = false) {
+let lastMenuRoute = "";
+function navHTML(mobile = false, current = route) {
+  if (route === "start" || route === "planner") lastMenuRoute = route;
+  const guided = data.guidedWeek?.active;
+  const hasList = guided ? data.guidedWeek.page >= 14 : data.quizDone;
+  const menuRoute = guided || data.quizDone ? "week" : lastMenuRoute || (defaultPlanner() ? "planner" : "start");
+  const active = ["planner", "start"].includes(current) ? "week" :
+    current === "guided-list" ? "list" : current;
   return Object.entries(navItems)
-    .map(
-      ([v, [name, title]]) =>
-        `<a href="#${v}" ${v === route ? 'aria-current="page"' : ""}>${icon(name, mobile ? 21 : 17)}<span>${mobile && v === "list" ? "Продукты" : title}</span></a>`,
-    )
-    .join("");
+    .filter(([id]) => id !== "list" || hasList || active === "list")
+    .map(([id, [name, title]]) => {
+      const label = mobile && id === "week" ? "Меню" : mobile && id === "list" ? "Покупки" : title;
+      const href = id === "week" ? menuRoute : id;
+      return `<a href="#${href}" ${id === active ? 'aria-current="page"' : ""}>${icon(name, mobile ? 21 : 17)}<span>${label}</span></a>`;
+    }).join("");
 }
 function brandMark() {
   return `<i aria-hidden="true">${icon("brand", 31)}</i><span class="brand-nameplate"><b>Буду это</b><small lang="en">prod by. KBR</small></span>`;
@@ -476,7 +492,7 @@ function weekPage() {
   if(!p) return '<div class="wrap page">'+emptyPlan()+'</div>';
   const kitchen=prepWeek(), s=spendingProfile(), meals=p.days[day].meals, q=weeklyQuote(p);
   const nutrition=data.mode==="personal" || activePortionTargets(s) ? `<button class="macro-link" type="button" data-action="nutrition">${icon("fire",16)} ${p.pairMisses[day]>0?"КБЖУ вне диапазона":"КБЖУ дня"}</button>`:"";
-  return `<div class="wrap page week-first"><div class="week-title"><h1>Меню недели</h1><span>${household(s)}</span></div>${calendar(p,kitchen)}
+  return `<div class="wrap page week-first"><div class="week-title"><h1>Меню недели</h1><span>${household(s)}</span></div><div class="guided-entry"><a class="btn outline" href="#planner">${data.guidedWeek?"Открыть мою подборку":"Подобрать меню по магазину и вкусам"}</a></div>${calendar(p,kitchen)}
     <details class="week-spending"><summary><strong>Корзина ≈ <span data-purchase-total>${money(q.cents/100)}</span></strong><span data-quick-balance>${budgetBalance(s,q)}</span><b data-budget-details>${hasBudget(s)&&q.cents>s.budget*100?"Посмотреть замены":"Подробнее"}</b></summary>
     ${budgetPanel(p,q)}${!q.location && s.stores?.length?'<section id="price-area"></section>':""}</details>
     <div class="week-body"><section class="mealsection"><div class="menu-heading"><h2>${dayName(day)}, ${dateText(dateAt(day),{day:"numeric",month:"short"})}</h2>${nutrition}</div>
@@ -486,7 +502,7 @@ function weekPage() {
     ${button("Выбрать ещё блюда","discover","outline","heart")}</section>${weekSummary(p,kitchen)}</div><section id="week-coupons" aria-label="Купоны магазинов"></section></div>`;
 }
 function emptyPlan() {
-  return `<div class="empty"><h2>Добавьте блюда для чередования</h2><p>Для недельного меню нужны минимум два подходящих завтрака и два основных блюда.</p>${button("Выбрать блюда", "discover", "primary", "heart")}</div>`;
+  return `<div class="empty"><a class="btn primary" href="#planner">Подобрать меню по магазину и вкусам</a><h2>Добавьте блюда для чередования</h2><p>Для недельного меню нужны минимум два подходящих завтрака и два основных блюда.</p>${button("Выбрать блюда", "discover", "primary", "heart")}</div>`;
 }
 function catCard(r) {
   const facts=bookRanges(bookFilters).filter(([key])=>key!=="kcal")

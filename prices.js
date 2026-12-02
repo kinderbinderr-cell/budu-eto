@@ -159,15 +159,17 @@ function priceLine(item, store, entry = priceBook.get(store + "/" + item.key)) {
       at: entry.checkedAt,
     };
   const o = entry.offer;
-  const weight = o.unit === "kg" ? retailWeight(item.key, item.g, o.edibleFraction) : null;
+  const steppedWeight = o.unit === "kg" && o.minGrams > 0 && o.stepGrams > 0 && !o.nominalPieceGrams;
+  const weight = o.unit === "kg" && !steppedWeight ? retailWeight(item.key, item.g, o.edibleFraction) : null;
   let orderGrams = weight?.weight ?? item.g;
-  if (o.unit === "kg" && Number.isFinite(o.minGrams) && o.minGrams > 0) {
+  if (steppedWeight) {
+    const gross = item.g / purchaseYield(item.key, o.edibleFraction);
+    const steps = Math.max(0, Math.ceil((gross - o.minGrams) / o.stepGrams - 1e-10));
+    orderGrams = o.minGrams + steps * o.stepGrams;
+  } else if (o.unit === "kg" && o.minGrams > 0) {
     orderGrams = Math.max(orderGrams, o.minGrams);
-    if (Number.isFinite(o.stepGrams) && o.stepGrams > 0) {
-      orderGrams =
-        o.minGrams +
-        Math.ceil((orderGrams - o.minGrams) / o.stepGrams) * o.stepGrams;
-    }
+    if (o.stepGrams > 0)
+      orderGrams = o.minGrams + Math.ceil((orderGrams - o.minGrams) / o.stepGrams) * o.stepGrams;
   }
   const pieces =
     o.unit === "kg" && o.nominalPieceGrams > 0
@@ -189,14 +191,16 @@ function priceLine(item, store, entry = priceBook.get(store + "/" + item.key)) {
     edibleGrams: o.unit==="kg" ? orderGrams*purchaseYield(item.key,o.edibleFraction) : units*o.packGrams,
     weightSale:o.unit==="kg",
     pieces,
-    quantity: units === null ? null : weight
+    quantity: units === null ? null : steppedWeight ? grams(orderGrams) : weight
       ? (orderGrams === weight.weight ? weight.label : "около " + grams(orderGrams))
       : packPurchase(item.key, units, o.packLabel),
     at: entry.checkedAt,
     archived: entry.snapshot,
     expired: entry.snapshot && Date.now() - entry.checkedAt >= 86400000,
     cents:
-      units === null ? null : Math.round(Math.round(o.unitPrice * 100) * units),
+      units === null ? null : o.unit === "kg"
+        ? Math.round(Math.round(o.unitPrice * 100) * orderGrams / 1000)
+        : Math.round(o.unitPrice * 100) * units,
   };
 }
 function priceDate(ts) {
