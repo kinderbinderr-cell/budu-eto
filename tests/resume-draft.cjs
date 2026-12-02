@@ -11,6 +11,7 @@ if(mini){base.search="?mini=1";base.hash="tgWebAppVersion=7.10&tgWebAppPlatform=
     const next=()=>p.locator('#flow-form [type=submit]').click();
     const state=()=>p.evaluate(()=>({flow:structuredClone(getFlow()),card:document.querySelector(".reaction-card h2, .reaction-card h3")?.textContent}));
     await p.goto(base.href,{waitUntil:"domcontentloaded"});
+    await p.getByRole("link",{name:"Другие варианты меню"}).click();
     await click("flow-who","two");await next();await click("flow-time","30");await next();
     await click("taste-yes");await click("taste-no");await click("taste-yes");
     const saved=await state();
@@ -18,6 +19,7 @@ if(mini){base.search="?mini=1";base.hash="tgWebAppVersion=7.10&tgWebAppPlatform=
     assert.deepEqual(Object.values(saved.flow.votes).sort(),[-1,1,1]);
     await p.reload({waitUntil:"domcontentloaded"});assert.deepEqual(await state(),saved);
     await p.close();p=await ctx.newPage();await p.goto(base.href,{waitUntil:"domcontentloaded"});
+    await p.getByRole("link",{name:"Другие варианты меню"}).click();
     assert.match(await p.locator('[data-action="resume-draft"]').innerText(),/отмечено 2 блюда/);
     await click("resume-draft");
     assert.deepEqual(await state(),saved);

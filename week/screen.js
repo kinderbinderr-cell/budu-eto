@@ -2,7 +2,7 @@ function mountGuidedWeek(host, requestedPage) {
   const root = host.attachShadow({ mode: "open" });
   root.innerHTML =
     '<link rel="stylesheet" href="week/week.css?v=bottom-sections-1"><div class="shell"><header></header><main tabindex="-1"></main><div class="section-links"><a data-classic href="#' +
-    (data.quizDone ? "saved-week" : "start") +
+    (data.quizDone ? "saved-week" : "classic-start") +
     '">' +
     (data.quizDone ? "Мои прежние недели" : "Другие варианты меню") +
     "</a></div><footer></footer></div>";
@@ -76,11 +76,6 @@ function mountGuidedWeek(host, requestedPage) {
   });
   if (s.page === 13) s.page = 14;
   if (requestedPage && s.page >= 14) s.page = requestedPage;
-  function leavePlanner() {
-    s.active = false;
-    save();
-    navTo(data.quizDone ? "saved-week" : "start");
-  }
   function selectOptions(entries, value) {
     return entries.map(([id, label]) =>
       '<option value="' + $(id) + '"' + (id === value ? " selected" : "") + ">" + $(label) + "</option>",
@@ -1106,6 +1101,8 @@ function mountGuidedWeek(host, requestedPage) {
       main.innerHTML = shopping(resultPlan);
       foot.innerHTML = btn("back", "Вернуться к меню", "", "action");
     }
+    host.canGoBack = p > 0 && p !== 13;
+    tgBack();
     root
       .querySelectorAll('[data-a="back"]')
       .forEach((b) => b.setAttribute("aria-label", "Назад"));
@@ -1398,8 +1395,7 @@ function mountGuidedWeek(host, requestedPage) {
   host.remember = save;
   host.goBack = () => {
     const back = root.querySelector('[data-a="back"]');
-    if (back) back.click();
-    else leavePlanner();
+    back?.click();
   };
   if (
     data.guidedWeek && (!data.guidedWeek.active ||

@@ -75,7 +75,7 @@ function advanceFlowStep() {
   history.pushState(
     { foodQuiz: true, flowBaseStage, snapshot: structuredClone(flow) },
     "",
-    "#start",
+    "#classic-start",
   );
   rememberFlow();
   render({ top: true });

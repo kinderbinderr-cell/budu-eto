@@ -17,6 +17,24 @@ const base = process.argv[2] || "http://127.0.0.1:8797/";
     await page
       .getByRole("heading", { name: "Где покупаете продукты?" })
       .waitFor();
+    // Older bookmarks and partially completed classic profiles must enter the main planner.
+    const prior = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    const priorStep = prior.getByRole("heading", { name: "Где покупаете продукты?" });
+    await prior.goto(new URL("#start", base).href);
+    await priorStep.waitFor();
+    await prior.getByRole("link", { name: "Другие варианты меню" }).click();
+    await prior.locator('[data-action="flow-who"][data-value="two"]').click();
+    await prior.locator("#flow-form [type=submit]").click();
+    await prior.waitForURL(/#classic-start$/);
+    const savedDraft = await prior.evaluate(() => localStorage.getItem(flowKey));
+    await prior.goto(base);
+    await priorStep.waitFor();
+    assert.equal(await prior.evaluate(() => localStorage.getItem(flowKey)), savedDraft);
+    await prior.goto(new URL("#classic-start", base).href);
+    assert.equal(await prior.evaluate(() => getFlow().who), "two");
+    await prior.locator("#dock").getByRole("link", { name: "Меню", exact: true }).click();
+    await priorStep.waitFor();
+    await prior.close();
     const counts = await page.evaluate(async () => {
       const { initial, buildPlan, availableTags } = weeklyEngine;
       const profile = {
@@ -118,6 +136,9 @@ const base = process.argv[2] || "http://127.0.0.1:8797/";
       return JSON.stringify(data.savedWeeks);
     });
     assert(Object.keys(JSON.parse(old)).length >= 3);
+    await page.goto(base);
+    await page.getByRole("heading", { name: "Где покупаете продукты?" }).waitFor();
+    assert.equal(await page.evaluate(() => JSON.stringify(data.savedWeeks)), old);
     await page.goto(new URL("#saved-week", base).href);
     await page
       .getByRole("link", { name: "Подобрать меню по магазину и вкусам" })

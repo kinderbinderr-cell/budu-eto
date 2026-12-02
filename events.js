@@ -784,7 +784,7 @@ addEventListener("storage", event => {
 });
 addEventListener("popstate", () => {
   if (sheet.open && !history.state?.mealSheet) dismissSheet(false);
-  if (!data.quizDone && history.state?.foodQuiz && history.state.snapshot && history.state.snapshot.run === data.quizRun) {
+  if (location.hash === "#classic-start" && !data.quizDone && history.state?.foodQuiz && history.state.snapshot && history.state.snapshot.run === data.quizRun) {
     if (route === "start" && flow?.stage === history.state.snapshot.stage) {
       // Returning from the cuisine picker keeps the same card, keyboard focus and scroll.
       rememberFlow();
@@ -827,7 +827,7 @@ function appBack() {
     render({ top: true });
     return;
   }
-  navTo("week");
+  navTo(primaryMenuRoute());
 }
 function tgBack() {
   const t = window.Telegram?.WebApp;
@@ -836,7 +836,9 @@ function tgBack() {
   t.BackButton?.onClick(appBack);
   if (
     sheet.open ||
-    (route !== "week" && (route !== "start" || getFlow().stage > 0))
+    (route === "planner" || route === "guided-list"
+      ? main.firstElementChild?.canGoBack
+      : route !== "week" && (route !== "start" || getFlow().stage > 0))
   )
     t.BackButton?.show();
   else t.BackButton?.hide();

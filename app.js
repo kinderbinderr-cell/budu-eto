@@ -358,9 +358,6 @@ function restoreMenuView(initialRoute){
     return (!hash || /(?:^|&)tgWebApp(?:Data|Version|Platform)=/.test(hash)) && !new URLSearchParams(location.search).has("section")?view.route:initialRoute;
   }catch{return initialRoute;}
 }
-function defaultPlanner() {
-  return !data.quizDone && !(getFlow().stage || getFlow().who) && data.guidedWeek?.active !== false;
-}
 function readRoute() {
   const h = location.hash.slice(1);
   if (!h || /(?:^|&)tgWebApp(?:Data|Version|Platform)=/.test(h)) {
@@ -368,13 +365,12 @@ function readRoute() {
     const section = q.get("mini") === "1" ? q.get("section") : null;
     if(section==="list" && data.guidedWeek?.active && data.guidedWeek.page>=14)return "guided-list";
     if (["recipes","list","coupons"].includes(section)) return section;
-    if(!section && (data.guidedWeek?.active || defaultPlanner()))return "planner";
+    return section === "reminders" && data.quizDone ? "week" : "planner";
   }
-  if(h==="planner")return "planner";
+  if (h === "classic-start") return data.quizDone ? "week" : "start";
+  if (h === "planner" || h === "start" || (h === "week" && !data.quizDone)) return "planner";
   if(data.guidedWeek?.active && (h==="week" || h==="list"))
     return h==="list" && data.guidedWeek.page>=14?"guided-list":"planner";
-  if (!data.quizDone && (!h || h==="start" || /tgWebApp/.test(h)))
-    return "start";
   if (h === "coupons" || h === "recipes" || h === "list" || h === "settings" || h === "tastes")
     return h;
   if (/^(family|personal)\/[123]$/.test(h)) return "settings";
@@ -397,19 +393,20 @@ function button(text, act, variant = "primary", name = "", attributes = "") {
 function iconBtn(name, label, act, attr = "") {
   return `<button class="iconbtn" type="button" data-action="${act}" aria-label="${$(label)}" title="${$(label)}" ${attr}>${icon(name, 19)}</button>`;
 }
-let lastMenuRoute = "";
+function primaryMenuRoute() {
+  const week = data.guidedWeek;
+  return week?.active && week.page >= 14 ? "week" : "planner";
+}
 function navHTML(mobile = false, current = route) {
-  if (route === "start" || route === "planner") lastMenuRoute = route;
   const guided = data.guidedWeek?.active;
   const hasList = guided ? data.guidedWeek.page >= 14 : data.quizDone;
-  const menuRoute = guided || data.quizDone ? "week" : lastMenuRoute || (defaultPlanner() ? "planner" : "start");
   const active = ["planner", "start"].includes(current) ? "week" :
     current === "guided-list" ? "list" : current;
   return Object.entries(navItems)
     .filter(([id]) => id !== "list" || hasList || active === "list")
     .map(([id, [name, title]]) => {
       const label = mobile && id === "week" ? "Меню" : mobile && id === "list" ? "Покупки" : title;
-      const href = id === "week" ? menuRoute : id;
+      const href = id === "week" ? primaryMenuRoute() : id;
       return `<a href="#${href}" ${id === active ? 'aria-current="page"' : ""}>${icon(name, mobile ? 21 : 17)}<span>${label}</span></a>`;
     }).join("");
 }
@@ -424,7 +421,7 @@ function header() {
     return;
   }
   document.getElementById("top").innerHTML =
-    `<div class="bar wrap"><a href="#week" class="brand" aria-label="Буду это, меню недели">${brandMark()}</a><nav class="desktopnav" aria-label="Основная навигация">${navHTML()}</nav><button class="profilebtn" data-action="settings" type="button">${icon("sliders", 17)}<span>Настройки меню</span></button></div>`;
+    `<div class="bar wrap"><a href="#${primaryMenuRoute()}" class="brand" aria-label="Буду это, меню недели">${brandMark()}</a><nav class="desktopnav" aria-label="Основная навигация">${navHTML()}</nav><button class="profilebtn" data-action="settings" type="button">${icon("sliders", 17)}<span>Настройки меню</span></button></div>`;
   document.getElementById("dock").innerHTML = navHTML(true);
   document.body.classList.toggle("in-setup", route === "settings");
 }
