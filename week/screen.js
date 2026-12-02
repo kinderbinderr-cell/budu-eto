@@ -605,7 +605,11 @@ function mountGuidedWeek(host, requestedPage) {
       num(count) +
       '</strong></div><div class="line"><span>Закупка в среднем на порцию</span><strong>' +
       rub(Math.round(plan.total / Math.max(0.01, count))) +
-      "</strong></div>"
+      "</strong></div>" +
+      (delta < 0 && s.page === 12
+        ? note("Чтобы ещё снизить сумму, отметьте продукты, которые уже есть дома, или измените выбранные блюда.") +
+          btn("edit", "Отметить запасы дома", "11", "textbtn")
+        : "")
     );
   }
   function quiz(p) {
@@ -888,7 +892,7 @@ function mountGuidedWeek(host, requestedPage) {
       ) +
       '<div class="linkpair">' +
       btn("edit", "Выбрать любимые блюда", "10", "textbtn") +
-      btn("edit", "Изменить лимит", "12", "textbtn") +
+      btn("rebudget", "Изменить лимит", "", "textbtn") +
       btn("edit", "Запасы дома", "11", "textbtn") +
       btn("edit", "Изменить ответы", "0", "textbtn") +
       "</div>" +
@@ -950,7 +954,9 @@ function mountGuidedWeek(host, requestedPage) {
       rub(plan.total) +
       "</div><span>Осталось взять на " +
       rub(sum(left)) +
-      '</span></div><div class="chips filters">' +
+      '</span></div>' +
+      btn("rebudget", "Подобрать меню дешевле", "", "textbtn") +
+      '<div class="chips filters">' +
       chip("filter", "buy", "В магазине", stockFilter !== "home") +
       chip("filter", "home", "Проверить дома", stockFilter === "home") +
       "</div>" +
@@ -1145,6 +1151,11 @@ function mountGuidedWeek(host, requestedPage) {
     const vote = swipe.card.querySelector(dx > 0 ? ".heart" : ".skip");
     if (vote.getAttribute("aria-pressed") !== "true") vote.click();
   });
+  function reviseBudget() {
+    // Older saved weeks only kept the whole confirmed menu in swaps.
+    s.swaps = { ...s.manualSwaps };
+    s.checked = [];
+  }
   function pinMenu(plan) {
     s.swaps = Object.fromEntries(
       plan.entries.filter((e) => e.recipe).map((e) => [e.key, e.recipe.id]),
@@ -1181,6 +1192,15 @@ function mountGuidedWeek(host, requestedPage) {
       nav(s.page === 15 ? 14 : s.page === 14 ? 12 : Math.max(0, s.page - 1));
       return;
     }
+    if (a === "rebudget") {
+      const confirmed = buildPlan(s);
+      if (confirmed.total > s.budget) {
+        const adjusted = buildPlan({ ...s, swaps: { ...s.manualSwaps } });
+        if (adjusted.total < confirmed.total) reviseBudget();
+      }
+      nav(12);
+      return;
+    }
     if (a === "edit") {
       nav(Number(v));
       return;
@@ -1206,6 +1226,7 @@ function mountGuidedWeek(host, requestedPage) {
       const plan = buildPlan(s);
       pinMenu(plan);
       s.swaps[picker] = v;
+      s.manualSwaps = { ...s.manualSwaps, [picker]: v };
       picker = null;
       s.checked = [];
       save();
@@ -1245,6 +1266,7 @@ function mountGuidedWeek(host, requestedPage) {
           if (s.favorites.includes(v)) data.favorites.push(v);
         }
         s.swaps = {};
+        s.manualSwaps = {};
         s.checked = [];
         save();
       }
@@ -1293,6 +1315,7 @@ function mountGuidedWeek(host, requestedPage) {
       else s.stock[v] = "all";
     }
     s.swaps = {};
+    s.manualSwaps = {};
     s.checked = [];
     save();
     render();
@@ -1312,6 +1335,7 @@ function mountGuidedWeek(host, requestedPage) {
     if (t.id === "kcalGoal") {
       s.kcalGoal = t.value ? Number(t.value) : null;
       s.swaps = {};
+      s.manualSwaps = {};
       s.checked = [];
       save();
       foot.querySelector("button").disabled = !valid();
@@ -1328,9 +1352,10 @@ function mountGuidedWeek(host, requestedPage) {
           '<p class="empty">Введите от 500 до 50 000 ₽.</p>';
         return;
       }
-      s.budget = val;
-      s.swaps = {};
-      s.checked = [];
+      if (s.budget !== val) {
+        s.budget = val;
+        reviseBudget();
+      }
       save();
       const slider = root.querySelector("#range");
       if (t.id === "limit") {

@@ -144,8 +144,11 @@ const weeklyEngine = (() => {
       ? need
       : Math.min(need, Math.max(0, Number(s.stock[k]) || 0));
   }
+  function gramsToBuy(s, k, need) {
+    return Math.max(0, Math.ceil(need - stockWeight(s, k, need) - 1e-8));
+  }
   function buyLine(s, k, need) {
-    const grams = Math.max(0, Math.ceil(need - stockWeight(s, k, need) - 1e-8));
+    const grams = gramsToBuy(s, k, need);
     if (!grams) return { k, need, weight: 0, cost: 0, label: "Есть дома" };
     const quote = weeklyPrices.quote(s, k, grams);
     return {
@@ -221,7 +224,7 @@ const weeklyEngine = (() => {
   }
   // A flexible favourite can move to dinner to leave lunch for a lunch-only recipe.
   function assignFavorites(s, groups, pools) {
-    if (!s.favorites.length) return;
+    if (!s.favorites.length) return new Set();
     const slots = [...groups.values()].filter((group) =>
       group.every((e) => !e.fixed),
     );
@@ -262,6 +265,109 @@ const weeklyEngine = (() => {
     }
     for (const [group, id] of assignments)
       for (const e of group) e.recipe = byId[id];
+    return new Set(assignments.keys());
+  }
+
+  function fitBudget(s, entries, groups, pools) {
+    const totals = ingredients(entries, s);
+    let cost = Math.round(sum(bill(totals, s)) * 100);
+    const limit = s.budget * 100;
+    if (cost <= limit || !groups.length) return;
+
+    // Share exact pack costs between alternatives. Only the ingredients in a
+    // removed or added recipe can change the total on the receipt.
+    const prices = new Map();
+    function cents(key, grams) {
+      const need = gramsToBuy(s, key, grams);
+      if (!need) return 0;
+      if (!prices.has(key)) prices.set(key, new Map());
+      const weights = prices.get(key);
+      if (!weights.has(need)) weights.set(need, weeklyPrices.quote(s, key, need).row.cents);
+      return weights.get(need);
+    }
+    function change(counts, recipe, scale, apply = false) {
+      let delta = 0;
+      for (const [key, grams] of recipe.items) {
+        const before = counts[key] || 0;
+        const after = before + grams * scale;
+        delta += cents(key, after) - cents(key, before);
+        if (apply) counts[key] = after;
+      }
+      return delta;
+    }
+    const slots = groups.map(group => ({
+      group,
+      scale: group.reduce((n, entry) => n + entry.scale, 0),
+      options: pools[group[0].kind],
+    }));
+    // First keep substitutions close to the chosen cooking style. If that
+    // search stalls above budget, every compatible recipe is eligible.
+    function reduceCost(maxOptions) {
+      for (let pass = 0; cost > limit && pass < entries.length; pass++) {
+        let best = null;
+        for (const slot of slots) {
+          const current = slot.group[0].recipe;
+          const without = { ...totals };
+          const baseCost = cost + change(without, current, -slot.scale, true);
+          const count = Math.min(maxOptions, slot.options.length);
+          for (let i = 0; i < count; i++) {
+            const recipe = slot.options[i];
+            if (recipe === current) continue;
+            const value = baseCost + change(without, recipe, slot.scale);
+            if (value < cost && (!best || value < best.value))
+              best = { slot, recipe, value };
+          }
+        }
+        if (!best) break;
+        const { group, scale } = best.slot;
+        change(totals, group[0].recipe, -scale, true);
+        change(totals, best.recipe, scale, true);
+        for (const entry of group) entry.recipe = best.recipe;
+        cost = best.value;
+      }
+    }
+    reduceCost(8);
+    if (cost > limit) reduceCost(Infinity);
+    if (cost <= limit) return;
+
+    // Several substitutions together can eliminate an entire pack even if
+    // changing a single meal cannot. Rebuild around the required dishes.
+    const flexible = new Set(groups.flat());
+    const locked = entries.filter(entry => !flexible.has(entry));
+    function tryFromLocked(batches) {
+      const counts = ingredients(locked, s);
+      const used = new Set(locked.map(entry => entry.recipe?.id));
+      const alternative = [];
+      for (const { options, scale, group } of batches) {
+        let best = null, lowest = Infinity;
+        for (const recipe of options) {
+          const delta = change(counts, recipe, scale);
+          if (delta < lowest || (delta === lowest && used.has(best?.id) && !used.has(recipe.id))) {
+            best = recipe;
+            lowest = delta;
+          }
+        }
+        change(counts, best, scale, true);
+        used.add(best.id);
+        alternative.push({ group, recipe: best });
+      }
+      const value = Math.round(sum(bill(counts, s)) * 100);
+      if (value >= cost) return;
+      for (const {group, recipe} of alternative)
+        for (const entry of group) entry.recipe = recipe;
+      cost = value;
+    }
+    tryFromLocked(slots);
+    if (cost > limit) {
+      const byMeal = new Map();
+      for (const { options, group, scale } of slots) {
+        if (!byMeal.has(options)) byMeal.set(options, { options, group: [], scale: 0 });
+        const batch = byMeal.get(options);
+        batch.group.push(...group);
+        batch.scale += scale;
+      }
+      tryFromLocked([...byMeal.values()]);
+    }
   }
   function buildPlan(s) {
     const pools = {},
@@ -318,35 +424,12 @@ const weeklyEngine = (() => {
       }
       index++;
     }
-    assignFavorites(s, groups, pools);
-    let totals = ingredients(entries, s),
-      cost = sum(bill(totals, s));
-    for (let pass = 0; cost > s.budget && pass < entries.length; pass++) {
-      let best = null;
-      for (const group of groups.values()) {
-        const entry = group[0];
-        if (
-          !entry.recipe ||
-          group.some((e) => e.fixed || s.favorites.includes(e.recipe.id))
-        )
-          continue;
-        for (const r of pools[entry.kind].slice(0, 8)) {
-          if (entry.recipe === r) continue;
-          const next = group.reduce(
-              (acc, e) => adjustTotals(acc, e, r),
-              totals,
-            ),
-            value = sum(bill(next, s));
-          if (value < cost && (!best || value < best.value))
-            best = { group, r, next, value };
-        }
-      }
-      if (!best) break;
-      for (const entry of best.group) entry.recipe = best.r;
-      totals = best.next;
-      cost = best.value;
-    }
-    const lines = bill(totals, s);
+    const favorites = assignFavorites(s, groups, pools);
+    const flexible = [...groups.values()].filter(group =>
+      !favorites.has(group) && group.every(entry => entry.recipe && !entry.fixed)
+    );
+    fitBudget(s, entries, flexible, pools);
+    const lines = bill(ingredients(entries, s), s);
     return {
       entries,
       lines,
