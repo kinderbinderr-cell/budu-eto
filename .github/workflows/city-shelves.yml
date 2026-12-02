@@ -41,5 +41,18 @@ jobs:
             fi
             if [[ "$attempt" == 3 ]]; then exit 1; fi
           done
+      - name: Verify the price file served to the Telegram Mini App
+        run: |
+          url="https://kinderbinderr-cell.github.io/budu-eto/data/city-retail.js"
+          for attempt in {1..18}; do
+            if curl --fail --silent --show-error --compressed --max-time 10 "$url" -o "$RUNNER_TEMP/online-prices.js" &&
+               cmp --silent data/city-retail.js "$RUNNER_TEMP/online-prices.js"; then
+              echo "Файл цен, который загружает мини-приложение, совпадает с проверенной публикацией." >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "The Mini App is still serving a different regional price file." >&2
+          exit 1
       - name: Check published prices and collection in every city
         run: python3 .github/price-refresh/scripts/check-regional-coverage.py data/city-retail.js "$RUNNER_TEMP/region.json.gz"
