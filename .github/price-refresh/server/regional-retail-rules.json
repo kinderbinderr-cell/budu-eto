@@ -971,5 +971,694 @@
         }
       ]
     }
+  },
+  "eda_horoshiy": {
+    "name": "Хороший",
+    "brand": "xoroshij",
+    "goods": {
+      "oats": [
+        {
+          "categoryId": 25367,
+          "uid": "e3bae7e9-78fc-4fbd-8b96-bdea2f7f32f8",
+          "slug": "khlopia-ovsianye-gerkules-ves",
+          "title": "Хлопья овсяные Геркулес, вес",
+          "expectedWeight": "500 г",
+          "unit": "kg",
+          "packLabel": "На развес"
+        }
+      ],
+      "milk": [
+        {
+          "categoryId": 2910,
+          "uid": "9c9a1a54-5645-4f9c-a1e4-c793c29c7160",
+          "slug": "moloko-semenishna-2-5-930ml-pasterizovannoe",
+          "title": "Молоко Семёнишна пастеризованное 2.5% 930 мл",
+          "expectedWeight": "930 мл",
+          "unit": "pack",
+          "packLabel": "930 мл",
+          "grams": 958
+        },
+        {
+          "categoryId": 2910,
+          "uid": "b828728b-ab45-4b9a-b082-81019ee7b661",
+          "slug": "moloko-prostokvashino-2-5-0-93l-pasterizovannoe",
+          "title": "Молоко пастеризованное Простоквашино 2.5% 930 мл",
+          "expectedWeight": "930 мл",
+          "unit": "pack",
+          "packLabel": "930 мл",
+          "grams": 958
+        },
+        {
+          "categoryId": 2910,
+          "uid": "5f5270a8-c845-4141-a8f9-aa87bf4a7176",
+          "slug": "moloko-prostokvashino-3-4-4-5-otbornoe-0-93l-pasterizovannoe",
+          "title": "Молоко Простоквашино отборное 3.4 - 4.5% 930 мл",
+          "expectedWeight": "930 мл",
+          "unit": "pack",
+          "packLabel": "930 мл",
+          "grams": 958
+        }
+      ],
+      "cream": [
+        {
+          "categoryId": 2910,
+          "uid": "1973f3f3-180b-4c2b-bee2-de10b8385eb2",
+          "slug": "slivki-pitevye-litvinovskie-10-200ml-ultrapasterizovannye-t-p-slim-18",
+          "title": "Сливки питьевые Литвиновские 10% ультрапастеризованные 200 мл",
+          "expectedWeight": "200 мл",
+          "unit": "pack",
+          "packLabel": "200 мл",
+          "grams": 200
+        },
+        {
+          "categoryId": 2910,
+          "uid": "2971fddb-1d56-41fe-acf9-0d099c1c0446",
+          "slug": "slivki-pitevye-litvinovskie-20-200ml-ultrapasterizovannye-t-p-slim-18",
+          "title": "Сливки Литвиновские ультрапастеризованные 20% БЗМЖ 200 мл",
+          "expectedWeight": "200 мл",
+          "unit": "pack",
+          "packLabel": "200 мл",
+          "grams": 200
+        }
+      ],
+      "butter": [
+        {
+          "categoryId": 2910,
+          "uid": "c9cd27b7-a00d-45eb-adfa-61bbac4bf0e0",
+          "slug": "maslo-balakhtinskoe-razdole-slivochnoe-krestianskoe-72-5-180g",
+          "title": "Масло сливочное Балахтинское раздолье Крестьянское 72.5% 180 г",
+          "expectedWeight": "180 г",
+          "unit": "pack",
+          "packLabel": "180 г",
+          "grams": 180
+        },
+        {
+          "categoryId": 2910,
+          "uid": "ddb5306e-bfe4-4a97-89a8-585bbf7b8488",
+          "slug": "maslo-prostokvashino-sladko-slivochnoe-krestianskoe-82-180g",
+          "title": "Масло сливочное Простоквашино 82% 180 г",
+          "expectedWeight": "180 г",
+          "unit": "pack",
+          "packLabel": "180 г",
+          "grams": 180
+        },
+        {
+          "categoryId": 2910,
+          "uid": "0b7c55c5-0fde-4c4f-b849-6f4c7baad0f9",
+          "slug": "maslo-sibirzhinka-slivochnoe-minusinskoe-73-180g-v-folge",
+          "title": "Масло сливочное Сибиржинка Минусинское 73% 180 г",
+          "expectedWeight": "180 г",
+          "unit": "pack",
+          "packLabel": "180 г",
+          "grams": 180
+        }
+      ],
+      "egg": [
+        {
+          "categoryId": 2910,
+          "uid": "721f430c-35e0-46c0-8ef7-85915310882b",
+          "slug": "iaitso-kurinoe-stolovoe-shchedraia-iarmarka-derevenskoe-1kat-1up-10sht",
+          "title": "Яйцо куриное столовое Щедрая Ярмарка Деревенское 1 категория 10 шт 750 г",
+          "expectedWeight": "750 г",
+          "unit": "pack",
+          "packLabel": "10 шт. · по 50 г съедобной части",
+          "grams": 500
+        }
+      ],
+      "cheese": [
+        {
+          "categoryId": 167,
+          "uid": "f0b1a2ac-0502-44ce-b72a-17d35a718be5",
+          "slug": "syr-rossiiskii-50-200g-maima-moloko",
+          "title": "Сыр Майма Молоко Российский 50% 200 г",
+          "expectedWeight": "200 г",
+          "unit": "pack",
+          "packLabel": "200 г",
+          "grams": 200
+        },
+        {
+          "categoryId": 167,
+          "uid": "8c98a895-e900-42fe-afe1-9c1d17b6e4d9",
+          "slug": "syr-maasdam-45-180g-syrobogatov-flou-pak",
+          "title": "Сыр Сыробогатов Маасдам 45% 180 г",
+          "expectedWeight": "180 г",
+          "unit": "pack",
+          "packLabel": "180 г",
+          "grams": 180
+        },
+        {
+          "categoryId": 167,
+          "uid": "f0d5c8cb-bf9e-4b4c-ab43-fd9909ee639f",
+          "slug": "syr-smetankovyi-45-200g-syrobogatov",
+          "title": "Сыр Сыробогатов Сметанковый 45% 200 г",
+          "expectedWeight": "200 г",
+          "unit": "pack",
+          "packLabel": "200 г",
+          "grams": 200
+        }
+      ],
+      "tomato": [
+        {
+          "categoryId": 1034,
+          "uid": "06c8592f-f3be-433a-b23f-a560565ac6a0",
+          "slug": "pomidory-teplichnye-ves",
+          "title": "Томаты тепличные вес",
+          "expectedWeight": "500 г",
+          "unit": "kg",
+          "packLabel": "На развес"
+        },
+        {
+          "categoryId": 1034,
+          "uid": "599e573e-20db-418d-bd4a-4369c7016b14",
+          "slug": "tomaty-kokteilnye-slivovidnye-krasnye-b-vetki-250g-ekokultura",
+          "title": "Томаты Эко-культура коктейльные сливовидные красные без ветки 250 г дизайн упаковки в ассортименте",
+          "expectedWeight": "250 г",
+          "unit": "pack",
+          "packLabel": "250 г",
+          "grams": 250
+        },
+        {
+          "categoryId": 1034,
+          "uid": "07ad30ee-64da-469d-b476-1f7fb7e9f6fc",
+          "slug": "pomidory-slivka-ves",
+          "title": "Помидоры сливка вес",
+          "expectedWeight": "500 г",
+          "unit": "kg",
+          "packLabel": "На развес"
+        }
+      ],
+      "potato": [
+        {
+          "categoryId": 1034,
+          "uid": "51578a9a-f344-422d-9b73-24108251b41b",
+          "slug": "kartofel-nemytyi-ves-rossiia",
+          "title": "Картофель немытый вес",
+          "expectedWeight": "500 г",
+          "unit": "kg",
+          "packLabel": "На развес"
+        }
+      ],
+      "carrot": [
+        {
+          "categoryId": 1034,
+          "uid": "0562cc9e-d5fe-49a5-8f84-cf124ad07bea",
+          "slug": "morkov-nemytaia-ves",
+          "title": "Морковь немытая вес",
+          "expectedWeight": "500 г",
+          "unit": "kg",
+          "packLabel": "На развес"
+        },
+        {
+          "categoryId": 1034,
+          "uid": "90136d62-f5f4-46fc-8c6f-a45081a6314d",
+          "slug": "morkov-importnaia-ves",
+          "title": "Морковь импорт вес",
+          "expectedWeight": "500 г",
+          "unit": "kg",
+          "packLabel": "На развес"
+        }
+      ],
+      "beet": [
+        {
+          "categoryId": 1034,
+          "uid": "1e708fc4-cd60-4af5-b96b-7ecf1986c227",
+          "slug": "svekla-ves",
+          "title": "Свекла Россия вес",
+          "expectedWeight": "500 г",
+          "unit": "kg",
+          "packLabel": "На развес"
+        },
+        {
+          "categoryId": 1034,
+          "uid": "c4011501-d362-4048-b425-ad6b32d4bc28",
+          "slug": "svekla-novogo-urozhaia-ves",
+          "title": "Свекла новый урожай вес",
+          "expectedWeight": "500 г",
+          "unit": "kg",
+          "packLabel": "На развес"
+        }
+      ],
+      "onion": [
+        {
+          "categoryId": 1034,
+          "uid": "034da395-1175-41b1-83c3-8931bb46ade6",
+          "slug": "luk-repchatyi-ves",
+          "title": "Лук репчатый вес",
+          "expectedWeight": "500 г",
+          "unit": "kg",
+          "packLabel": "На развес"
+        }
+      ],
+      "dill": [
+        {
+          "categoryId": 1034,
+          "uid": "081a9b13-681e-49f0-9a2a-c4aeb0ec0a30",
+          "slug": "ukrop-100g-solnechnyi-bereg",
+          "title": "Укроп Солнечный берег 100 г",
+          "expectedWeight": "100 г",
+          "unit": "pack",
+          "packLabel": "100 г",
+          "grams": 100
+        },
+        {
+          "categoryId": 1034,
+          "uid": "5b196623-2a03-4369-84c4-c875f2e481d5",
+          "slug": "ukrop-50g-solnechnyi-bereg",
+          "title": "Зелень укропа Солнечный берег 50 г",
+          "expectedWeight": "50 г",
+          "unit": "pack",
+          "packLabel": "50 г",
+          "grams": 50
+        }
+      ],
+      "parsley": [
+        {
+          "categoryId": 1034,
+          "uid": "6c4852a5-6685-4254-a34c-3a3f6e55a5ef",
+          "slug": "petrushka-50g",
+          "title": "Петрушка 50 г",
+          "expectedWeight": "50 г",
+          "unit": "pack",
+          "packLabel": "50 г",
+          "grams": 50
+        }
+      ],
+      "greenOnion": [
+        {
+          "categoryId": 1034,
+          "uid": "079c63b9-6164-4d2e-9232-d9737df0533c",
+          "slug": "luk-zelenyi-100g-solnechnyi-bereg",
+          "title": "Лук Солнечный берег зеленый 100 г",
+          "expectedWeight": "100 г",
+          "unit": "pack",
+          "packLabel": "100 г",
+          "grams": 100
+        },
+        {
+          "categoryId": 1034,
+          "uid": "47373529-ed51-48f2-b0a3-e42f3290c40d",
+          "slug": "luk-zelenyi-50g",
+          "title": "Лук зеленый Россия 50 г",
+          "expectedWeight": "50 г",
+          "unit": "pack",
+          "packLabel": "50 г",
+          "grams": 50
+        }
+      ],
+      "cabbage": [
+        {
+          "categoryId": 1034,
+          "uid": "08c5016e-40f2-4bea-b399-a0569db1f6c0",
+          "slug": "kapusta-ves-belokochannaia",
+          "title": "Капуста белокочанная вес",
+          "expectedWeight": "1.5 кг",
+          "unit": "kg",
+          "packLabel": "На развес"
+        }
+      ],
+      "zucchini": [
+        {
+          "categoryId": 1034,
+          "uid": "a161fe0b-f89b-4e93-bacb-e99f2c6dc910",
+          "slug": "kabachki-ves",
+          "title": "Кабачки зеленые вес",
+          "expectedWeight": "500 г",
+          "unit": "kg",
+          "packLabel": "На развес"
+        }
+      ],
+      "bellPepper": [
+        {
+          "categoryId": 1034,
+          "uid": "3e072d1e-2305-405b-a94a-8241215cd699",
+          "slug": "perets-krasnyi-ves",
+          "title": "Перец красный вес",
+          "expectedWeight": "500 г",
+          "unit": "kg",
+          "packLabel": "На развес"
+        }
+      ],
+      "lemon": [
+        {
+          "categoryId": 1033,
+          "uid": "7a6f302e-b664-4037-be24-1e7b4ec3f155",
+          "slug": "limon-ves",
+          "title": "Лимоны вес",
+          "expectedWeight": "500 г",
+          "unit": "kg",
+          "packLabel": "На развес"
+        }
+      ],
+      "apple": [
+        {
+          "categoryId": 1033,
+          "uid": "83c5290f-5472-4886-9ccf-23b1c9c53b82",
+          "slug": "iabloki-novyi-urozhai-ves-rossiia",
+          "title": "Яблоки новый урожай Россия вес",
+          "expectedWeight": "500 г",
+          "unit": "kg",
+          "packLabel": "На развес"
+        },
+        {
+          "categoryId": 1033,
+          "uid": "4cf71fb9-60eb-48f0-9aa0-2839053b3bed",
+          "slug": "iabloki-aidared-65-ves",
+          "title": "Яблоки Айдаред вес",
+          "expectedWeight": "500 г",
+          "unit": "kg",
+          "packLabel": "На развес"
+        },
+        {
+          "categoryId": 1033,
+          "uid": "2f468bc1-3ab2-443b-be19-47a6ec5d8e0c",
+          "slug": "iabloki-voronezhskie-ves",
+          "title": "Яблоки Воронежские вес",
+          "expectedWeight": "500 г",
+          "unit": "kg",
+          "packLabel": "На развес"
+        }
+      ],
+      "pear": [
+        {
+          "categoryId": 1033,
+          "uid": "d434c5b2-0331-4c26-87ff-ccbb5f536e28",
+          "slug": "grusha-konferents-60-70-ves",
+          "title": "Груша Конференц 60/70 вес",
+          "expectedWeight": "500 г",
+          "unit": "kg",
+          "packLabel": "На развес"
+        },
+        {
+          "categoryId": 1033,
+          "uid": "08dba73c-10e5-46b7-b38c-1c6b2eb7c5f2",
+          "slug": "grusha-belaia-khrustalnaia-ves-kitai",
+          "title": "Груша белая Хрустальная Китай вес",
+          "expectedWeight": "500 г",
+          "unit": "kg",
+          "packLabel": "На развес"
+        }
+      ],
+      "plum": [
+        {
+          "categoryId": 1033,
+          "uid": "4dfb4334-06bd-4e69-bc83-2be54c0aced4",
+          "slug": "sliva-prezident-moldova-ves",
+          "title": "Слива Пантера черная вес",
+          "expectedWeight": "500 г",
+          "unit": "kg",
+          "packLabel": "На развес"
+        }
+      ],
+      "pasta": [
+        {
+          "categoryId": 25367,
+          "uid": "d9d1a445-7e48-4006-a46e-7d01cc01a888",
+          "slug": "mak-izd-makfa-spiral-v-s-400g",
+          "title": "Макароны Макфа (Makfa) Спирали 400 г",
+          "expectedWeight": "400 г",
+          "unit": "pack",
+          "packLabel": "400 г",
+          "grams": 400
+        },
+        {
+          "categoryId": 25367,
+          "uid": "9289bf1b-289f-499d-b1e3-74772e0692b8",
+          "slug": "mak-izd-tsar-rakushki-400g",
+          "title": "Макароны Царь Ракушки 400 г",
+          "expectedWeight": "400 г",
+          "unit": "pack",
+          "packLabel": "400 г",
+          "grams": 400
+        },
+        {
+          "categoryId": 25367,
+          "uid": "1b6d5163-2806-4893-b136-b97ea2f704a6",
+          "slug": "mak-izd-makfa-mini-rakushki-v-s-400g",
+          "title": "Макароны Makfa Мини ракушки 400 г",
+          "expectedWeight": "400 г",
+          "unit": "pack",
+          "packLabel": "400 г",
+          "grams": 400
+        }
+      ],
+      "rice": [
+        {
+          "categoryId": 25367,
+          "uid": "35e88ec7-3f61-420c-81df-32cc4cca8fb0",
+          "slug": "krupa-vozmu-ris-kruglozernyi-700g",
+          "title": "Крупа Возьму! рис круглозерный 700 г",
+          "expectedWeight": "700 г",
+          "unit": "pack",
+          "packLabel": "700 г",
+          "grams": 700
+        },
+        {
+          "categoryId": 25367,
+          "uid": "9f592cd7-a619-46ad-978d-4c9776babbe1",
+          "slug": "ris-kruglozernyi-uvelka-800g",
+          "title": "Рис Увелка круглозерный 800 г",
+          "expectedWeight": "800 г",
+          "unit": "pack",
+          "packLabel": "800 г",
+          "grams": 800
+        }
+      ],
+      "buck": [
+        {
+          "categoryId": 25367,
+          "uid": "4d3dabc8-c943-44a4-a8d0-5a65c80fe1c8",
+          "slug": "krupa-makfa-grechka-iadritsa-bystrorazvarivaiushchaiasia-500g",
+          "title": "Крупа Гречка Макфа (Makfa) ядрица быстроразваривающаяся 500 г",
+          "expectedWeight": "500 г",
+          "unit": "pack",
+          "packLabel": "500 г",
+          "grams": 500
+        },
+        {
+          "categoryId": 25367,
+          "uid": "09cc8cc0-4804-4fac-b242-1b535caa35fb",
+          "slug": "krupa-gudvill-grechka-iadritsa-1500g",
+          "title": "Крупа гречневая Гудвилл ядрица 1.5 кг",
+          "expectedWeight": "1.5 кг",
+          "unit": "pack",
+          "packLabel": "1.5 кг",
+          "grams": 1500
+        },
+        {
+          "categoryId": 25367,
+          "uid": "6046ddec-d5e8-43bc-8f11-29d15d1a5fd4",
+          "slug": "krupa-agro-alians-grechnevaia-ekstra-80g-5",
+          "title": "Крупа гречневая Агро-Альянс Экстра 400 г",
+          "expectedWeight": "400 г",
+          "unit": "pack",
+          "packLabel": "400 г",
+          "grams": 400
+        }
+      ],
+      "oil": [
+        {
+          "categoryId": 19283,
+          "uid": "bae8fd53-2fee-406b-8f8d-7ab43c0523a8",
+          "slug": "maslo-ideal-podsolnechnoe-v-s-raf-dez-1l-pl-b",
+          "title": "Масло подсолнечное Айдиал (Ideal) рафинированное дезодорированное 1 л",
+          "expectedWeight": "1 л",
+          "unit": "pack",
+          "packLabel": "1 л",
+          "grams": 920
+        },
+        {
+          "categoryId": 19283,
+          "uid": "04184a7b-e89f-4acb-baa4-f18cd530eeb2",
+          "slug": "maslo-shchedraia-iarmarka-podsolnechnoe-n-raf-0-5l-pl-b",
+          "title": "Масло подсолнечное Щедрая ярмарка нерафинированное 500 мл",
+          "expectedWeight": "500 мл",
+          "unit": "pack",
+          "packLabel": "500 мл",
+          "grams": 460
+        }
+      ],
+      "paste": [
+        {
+          "categoryId": 19283,
+          "uid": "a9c0f305-0fd6-425e-915a-4f87c2435d1b",
+          "slug": "pasta-tomatnaia-gastronom-250g",
+          "title": "Паста томатная Гастрономъ Натуральная 250 г",
+          "expectedWeight": "250 г",
+          "unit": "pack",
+          "packLabel": "250 г",
+          "grams": 250
+        },
+        {
+          "categoryId": 19283,
+          "uid": "20c2098d-b223-4517-898d-bf3437e4385d",
+          "slug": "pasta-tomatnaia-pomidorka-250g",
+          "title": "Паста томатная Помидорка 270 г",
+          "expectedWeight": "270 г",
+          "unit": "pack",
+          "packLabel": "270 г",
+          "grams": 270
+        }
+      ],
+      "flour": [
+        {
+          "categoryId": 25367,
+          "uid": "090a7f3f-eec1-4c7a-823f-40dcd1a9c1ad",
+          "slug": "muka-makfa-pshenichnaia-v-s-2kg",
+          "title": "Мука пшеничная Макфа (Makfa) высший сорт 2 кг",
+          "expectedWeight": "2 кг",
+          "unit": "pack",
+          "packLabel": "2 кг",
+          "grams": 2000
+        }
+      ],
+      "salt": [
+        {
+          "categoryId": 25367,
+          "uid": "28adb0b8-5da8-4082-af4a-533f18615d82",
+          "slug": "sol-tyret-povarennaia-pishchevaia-kamennaia-1000g",
+          "title": "Соль поваренная Тыретский солерудник пищевая каменная молотая 1000 г",
+          "expectedWeight": "1 кг",
+          "unit": "pack",
+          "packLabel": "1 кг",
+          "grams": 1000
+        },
+        {
+          "categoryId": 25367,
+          "uid": "c0bc5566-6b5d-4571-b2f3-3358d72b4b87",
+          "slug": "sol-ustinia-povarennaia-pishchevaia-ekstra-200g-pl-b",
+          "title": "Соль Устинья поваренная пищевая экстра 200 г",
+          "expectedWeight": "200 г",
+          "unit": "pack",
+          "packLabel": "200 г",
+          "grams": 200
+        },
+        {
+          "categoryId": 25367,
+          "uid": "639ccd9d-68b1-4bf4-9146-c48538e03ddb",
+          "slug": "sol-usolskaia-povarennaia-pishchevaia-iodirovannaia-1000g",
+          "title": "Соль Усольская поваренная пищевая йодированная 1000г",
+          "expectedWeight": "1 кг",
+          "unit": "pack",
+          "packLabel": "1 кг",
+          "grams": 1000
+        }
+      ],
+      "sugar": [
+        {
+          "categoryId": 25367,
+          "uid": "88f4e0e9-16dd-47ce-a98d-eae266ff60a6",
+          "slug": "sakhar-pesok-5kg",
+          "title": "Сахар-песок 5 кг",
+          "expectedWeight": "5 кг",
+          "unit": "pack",
+          "packLabel": "5 кг",
+          "grams": 5000
+        }
+      ],
+      "bakingPowder": [
+        {
+          "categoryId": 25367,
+          "uid": "27e2d511-dd90-4e5d-a595-ecbfd825df6c",
+          "slug": "razrykhlitel-testa-d-r-beikers-10g",
+          "title": "Разрыхлитель теста Др.Эткер (Dr.Oetker) / Др.Бейкерс (Dr.Bakers) 10 г дизайн в ассортименте",
+          "expectedWeight": "10 г",
+          "unit": "pack",
+          "packLabel": "10 г",
+          "grams": 10
+        },
+        {
+          "categoryId": 25367,
+          "uid": "3842a54f-db3e-4101-961d-99ffa6348e00",
+          "slug": "razrykhlitel-testa-vozmu-10g",
+          "title": "Разрыхлитель теста Возьму! 10 г",
+          "expectedWeight": "10 г",
+          "unit": "pack",
+          "packLabel": "10 г",
+          "grams": 10
+        }
+      ],
+      "yeast": [
+        {
+          "categoryId": 25367,
+          "uid": "0aa8f4bd-d674-4433-ab95-9c12123de70f",
+          "slug": "drozhzhi-saf-moment-sukhie-bystrodeistvuiushchie-11g",
+          "title": "Дрожжи Саф-момент хлебопекарные сухие быстродействующие 11 г дизайн упаковки в ассортименте",
+          "expectedWeight": "11 г",
+          "unit": "pack",
+          "packLabel": "11 г",
+          "grams": 11
+        }
+      ],
+      "starch": [
+        {
+          "categoryId": 25367,
+          "uid": "b24bc958-9f86-45dd-8f75-36ada70c4d3c",
+          "slug": "krakhmal-kartofelnyi-vozmu-gost-200g",
+          "title": "Крахмал картофельный Возьму! ГОСТ 200 г",
+          "expectedWeight": "200 г",
+          "unit": "pack",
+          "packLabel": "200 г",
+          "grams": 200
+        },
+        {
+          "categoryId": 25367,
+          "uid": "31b8e986-4d4d-4c65-b624-9e1a33219ed0",
+          "slug": "krakhmal-kukuruznyi-otlichnaia-kukhnia-200g",
+          "title": "Крахмал кукурузный Отличная кухня 200 г",
+          "expectedWeight": "200 г",
+          "unit": "pack",
+          "packLabel": "200 г",
+          "grams": 200
+        }
+      ],
+      "poppy": [
+        {
+          "categoryId": 25367,
+          "uid": "fb8e2b1e-404e-4e90-85f6-cced806fd7d5",
+          "slug": "mak-pishchevoi-granvega-30g",
+          "title": "Мак пищевой ГранВега (GranVega) 30 г",
+          "expectedWeight": "30 г",
+          "unit": "pack",
+          "packLabel": "30 г",
+          "grams": 30
+        }
+      ],
+      "cinnamon": [
+        {
+          "categoryId": 25367,
+          "uid": "0cb0f20d-95c7-4fd2-b50c-ebcf797081d0",
+          "slug": "koritsa-pripravych-molotaia-10g",
+          "title": "Корица Приправыч молотая 10 г",
+          "expectedWeight": "10 г",
+          "unit": "pack",
+          "packLabel": "10 г",
+          "grams": 10
+        }
+      ],
+      "pearlBarley": [
+        {
+          "categoryId": 25367,
+          "uid": "96728432-f086-42d9-a146-e3b841cd06fd",
+          "slug": "krupa-vozmu-perlovaia-800g",
+          "title": "Крупа перловая Возьму! 800 г",
+          "expectedWeight": "800 г",
+          "unit": "pack",
+          "packLabel": "800 г",
+          "grams": 800
+        }
+      ],
+      "wheatGroats": [
+        {
+          "categoryId": 25367,
+          "uid": "a6dd1f07-04ea-4bc7-af44-097feec9ea46",
+          "slug": "krupa-uvelka-pshenichnaia-80g-4",
+          "title": "Крупа пшеничная Увелка Полтавская 4 пакета х 80 г",
+          "expectedWeight": "320 г",
+          "unit": "pack",
+          "packLabel": "320 г",
+          "grams": 320
+        }
+      ]
+    }
   }
 }

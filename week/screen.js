@@ -114,7 +114,7 @@ function mountGuidedWeek(host, requestedPage) {
       citySelect() +
       '<div class="tilegrid stores">' +
       Object.entries(stores)
-        .filter(([id]) => id !== "razdva" || s.store === id || weeklyPrices.storeId({...s,store:id}))
+        .filter(([id]) => !Object.hasOwn(cityRetail.localStores,id) || s.store === id || weeklyPrices.storeId({...s,store:id}))
         .sort(([a],[b]) => s.city === "moscow" ? 0 : Number(!!weeklyPrices.storeId({...s,store:b})) - Number(!!weeklyPrices.storeId({...s,store:a})))
         .map(([v, title]) =>
           tile(
@@ -122,8 +122,8 @@ function mountGuidedWeek(host, requestedPage) {
             "store." + v,
             title,
             v === s.store,
-            s.city === "moscow" && v !== "razdva" ? "" : weeklyPrices.storeId({...s,store:v}) ? "Цены филиала" : "Средние и оценки",
-            ["globus", "tvoydom", "razdva"].includes(v)
+            s.city === "moscow" && !Object.hasOwn(cityRetail.localStores,v) ? "" : weeklyPrices.storeId({...s,store:v}) ? "Цены филиала" : "Средние и оценки",
+            (["globus", "tvoydom"].includes(v) || Object.hasOwn(cityRetail.localStores,v))
               ? fig("bag")
               : '<img alt="" src="week/stores/' + v + '.png">',
             "store",

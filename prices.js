@@ -38,7 +38,7 @@ const shopName = (id) => catalogShops[id]?.name || cityRetail.shelf(id)?.name ||
 const shopCaption = (id) =>
   (cityRetail.shelf(id)?.address ? cityRetail.shelf(id).address+" · "+cityRetail.shelf(id).source : "") ||
   (catalogShops[id]?.reference && typeof referenceCatalogs!=="undefined" && referenceCatalogs[id]?.address ? referenceCatalogs[id].address+" · Яндекс Еда" : catalogShops[id]?.caption) || shopLocations[id] || "";
-const savedShop = (id) => supportedShop(id) || id === "eda_razdva" || cityRetail.recognizes(id);
+const savedShop = (id) => supportedShop(id) || (typeof id === "string" && id.startsWith("eda_") && Object.hasOwn(cityRetail.localStores,id.slice(4))) || cityRetail.recognizes(id);
 const supportedShop = (id) =>
   Object.hasOwn(catalogShops, id) || Object.hasOwn(shopLocations, id);
 const rubles = (n) =>

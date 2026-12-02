@@ -1,14 +1,45 @@
-name: Check regional grocery prices
+name: Publish regional grocery prices
 on:
   schedule:
-    - cron: '45 6,18 * * *'
+    - cron: '37 * * * *'
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
+  pages: write
+concurrency:
+  group: regional-storefronts
+  cancel-in-progress: false
 jobs:
-  verify:
+  publish:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
-      - name: Check published city coverage and freshness
-        run: python3 .github/price-refresh/scripts/check-regional-coverage.py data/city-retail.js
+      - name: Test store, city and freshness checks
+        run: python3 .github/price-refresh/scripts/test-regional-html.py
+      - name: Fetch the server's verified storefronts
+        run: |
+          curl --fail --silent --show-error --retry 2 --max-time 40 --cacert .github/reminders/server.pem \
+            https://www.kbrcore.ru:8443/budu-eto/regional-store-observations -o "$RUNNER_TEMP/region.json.gz"
+      - name: Validate and publish store prices
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3; do
+            git fetch --quiet origin main
+            git checkout --quiet --detach origin/main
+            python3 .github/price-refresh/scripts/publish-city-shelves.py "$RUNNER_TEMP/region.json.gz" data/city-retail.js
+            git add -- data/city-retail.js
+            if git diff --cached --quiet; then break; fi
+            git commit -qm "Publish verified server observations for regional grocery stores"
+            if git push origin HEAD:main; then
+              gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" >/dev/null
+              break
+            fi
+            if [[ "$attempt" == 3 ]]; then exit 1; fi
+          done
+      - name: Check published prices and collection in every city
+        run: python3 .github/price-refresh/scripts/check-regional-coverage.py data/city-retail.js "$RUNNER_TEMP/region.json.gz"

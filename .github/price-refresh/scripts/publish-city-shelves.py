@@ -1,5 +1,6 @@
 """Publish only verified, recent city/chain prices, sharing SKU descriptions across cities."""
 import argparse
+import gzip
 import json
 import math
 from pathlib import Path
@@ -9,6 +10,28 @@ from urllib.parse import urlsplit, parse_qs
 
 PREFIX = "const cityRetailData = "
 ROOT = Path(__file__).resolve().parents[1] / "server"
+
+
+def read_feed(path, now):
+    with gzip.open(path, "rt", encoding="utf-8") as stream:
+        raw = stream.read(20_000_001)
+    if len(raw) > 20_000_000: raise ValueError("Regional feed exceeds size limit")
+    feed = json.loads(raw)
+    if feed.get("schema") != 1 or not -300000 <= now-feed["finishedAt"] < 86400000:
+        raise ValueError("Missing or expired server run")
+    if not 0 <= feed["finishedAt"]-feed["startedAt"] < 86400000:
+        raise ValueError("Invalid server run interval")
+    return feed["shelves"]
+
+
+def inputs(path, now):
+    if path.is_dir():
+        for file in sorted(path.glob("*/*.json")):
+            yield file.parent.name, file.stem, json.loads(file.read_text())
+    else:
+        for city, shelves in read_feed(path, now).items():
+            for store, shelf in shelves.items():
+                yield city,store,shelf
 
 
 def publish(folder, target, now):
@@ -21,9 +44,7 @@ def publish(folder, target, now):
     lookup = {tuple(sku): i for i, sku in enumerate(skus)}
     catalogs = old.get("cities", {})
     accepted = 0
-    for path in sorted(folder.glob("*/*.json")):
-        city, store = path.parent.name, path.stem
-        shelf = json.loads(path.read_text())
+    for city,store,shelf in inputs(folder, now):
         config = rules[store]
         branch = shelf["branch"]
         native = shelf.get("source") == "Магнит"

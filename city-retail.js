@@ -42,5 +42,6 @@ const cityRetail = (() => {
     const [city,chain,...rest] = key.split("/");
     return rest.length === 0 && !!chain && Object.hasOwn(entries(city), chain);
   }
-  return {id, chains, shelf, recognizes};
+  const localStores = {razdva:"Раз Два", horoshiy:"Хороший"};
+  return {id, chains, shelf, recognizes, localStores};
 })();

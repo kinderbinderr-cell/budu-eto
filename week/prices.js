@@ -3,7 +3,7 @@ const weeklyPrices = (() => {
   const stores = {
     magnit: "Магнит",
     five: "Пятёрочка",
-    razdva: "Раз Два",
+    ...cityRetail.localStores,
     cross: "Перекрёсток",
     vkus: "ВкусВилл",
     globus: "Глобус",

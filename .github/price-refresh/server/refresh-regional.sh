@@ -1,20 +1,20 @@
 #!/bin/bash
-# Runs from a dedicated checkout. The profile's browser is never used.
+# Called by cron on the price server. Each run gets an empty observations directory.
 set -euo pipefail
-state=${1:?supply collector state directory}
-shift
+state=${1:?server state directory required}
+target=${2:?public feed path required}
 base=$(cd "$(dirname "$0")/.." && pwd)
-cd "$state/repo"
-git fetch --quiet origin main
-git checkout --quiet --detach origin/main
-"$state/venv/bin/python" -u "$base/server/collect-city-shelves.py" --channel chrome --workers 2 --output "$state/observations" "$@"
-for attempt in 1 2 3; do
-  git fetch --quiet origin main
-  git checkout --quiet --detach origin/main
-  "$state/venv/bin/python" "$base/scripts/publish-city-shelves.py" "$state/observations" data/city-retail.js
-  git add -- data/city-retail.js
-  if git diff --cached --quiet; then exit 0; fi
-  git -c user.name='Budu Eto Prices' -c user.email='regional-prices@users.noreply.github.com' commit -qm 'Update verified regional grocery prices'
-  if git push --quiet origin HEAD:main; then exit 0; fi
-done
-exit 1
+exec 9>"$state/collect.lock"
+flock -n 9 || exit 0
+run=$(mktemp -d "$state/run.XXXXXXXX")
+trap 'rm -rf -- "$run"' EXIT
+start=$(date +%s%3N)
+collect_flags=(--discover)
+pack_flags=()
+if [[ ${3:-} == --repair ]]; then
+  collect_flags+=(--repair-from "$target")
+  pack_flags+=(--repair)
+fi
+python3 -u "$base/server/collect-regional-html.py" "${collect_flags[@]}" --seed "$state/targets.json" --output "$run" --workers 3
+if [[ -z $(find "$run" -type f -name '*.json' -print -quit) ]]; then exit 0; fi
+python3 "$base/scripts/pack-regional-feed.py" "$run" "$target" "$start" "${pack_flags[@]}"
