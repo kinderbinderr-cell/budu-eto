@@ -1,0 +1,354 @@
+{
+  "petersburg": {
+    "name": "Санкт-Петербург",
+    "page": "spb",
+    "center": [
+      59.93863,
+      30.31413
+    ]
+  },
+  "kazan": {
+    "name": "Казань",
+    "page": "kazan",
+    "center": [
+      55.78874,
+      49.12214
+    ]
+  },
+  "yekaterinburg": {
+    "name": "Екатеринбург",
+    "page": "ekaterinburg",
+    "center": [
+      56.85733,
+      60.61529
+    ]
+  },
+  "novosibirsk": {
+    "name": "Новосибирск",
+    "page": "novosibirsk",
+    "center": [
+      55.02259,
+      82.93175
+    ]
+  },
+  "yaroslavl": {
+    "name": "Ярославль",
+    "page": "yaroslavl",
+    "center": [
+      57.62987,
+      39.87368
+    ]
+  },
+  "kursk": {
+    "name": "Курск",
+    "page": "kursk",
+    "center": [
+      51.72689,
+      36.18457
+    ]
+  },
+  "izhevsk": {
+    "name": "Ижевск",
+    "page": "izhevsk",
+    "center": [
+      56.85225,
+      53.19862
+    ]
+  },
+  "kirov": {
+    "name": "Киров",
+    "page": "kirov",
+    "center": [
+      58.59809,
+      49.65783
+    ]
+  },
+  "kirovo-chepetsk": {
+    "name": "Кирово-Чепецк",
+    "page": "Kirovo-Chepeck",
+    "center": [
+      58.55091,
+      50.031
+    ]
+  },
+  "vyatskiye-polyany": {
+    "name": "Вятские Поляны",
+    "page": "vyatskie_polyany",
+    "center": [
+      56.22912,
+      51.06098
+    ]
+  },
+  "tyumen": {
+    "name": "Тюмень",
+    "page": "tumen",
+    "center": [
+      57.15222,
+      65.52722
+    ]
+  },
+  "ishim": {
+    "name": "Ишим",
+    "page": "Ishim",
+    "center": [
+      56.11254,
+      69.48722
+    ]
+  },
+  "tobolsk": {
+    "name": "Тобольск",
+    "page": "tobolsk",
+    "center": [
+      58.19807,
+      68.25457
+    ]
+  },
+  "khanty-mansiysk": {
+    "name": "Ханты-Мансийск",
+    "page": "Khanty-Mansiysk",
+    "center": [
+      61.00187,
+      69.02728
+    ]
+  },
+  "nizhnevartovsk": {
+    "name": "Нижневартовск",
+    "page": "Nizhnevartovsk",
+    "center": [
+      60.9344,
+      76.5531
+    ]
+  },
+  "surgut": {
+    "name": "Сургут",
+    "page": "surgut",
+    "center": [
+      61.25757,
+      73.41775
+    ]
+  },
+  "beloyarsky": {
+    "name": "Белоярский",
+    "page": "beloyarskiy",
+    "center": [
+      63.71194,
+      66.67222
+    ]
+  },
+  "salekhard": {
+    "name": "Салехард",
+    "page": "Salekhard",
+    "center": [
+      66.53373,
+      66.60955
+    ]
+  },
+  "nadym": {
+    "name": "Надым",
+    "page": "nadym",
+    "center": [
+      65.53333,
+      72.51667
+    ]
+  },
+  "novy-urengoy": {
+    "name": "Новый Уренгой",
+    "page": "noviyurengoy",
+    "center": [
+      66.08333,
+      76.63333
+    ]
+  },
+  "noyabrsk": {
+    "name": "Ноябрьск",
+    "page": "Noyabrsk",
+    "center": [
+      63.19309,
+      75.43728
+    ]
+  },
+  "tomsk": {
+    "name": "Томск",
+    "page": "tomsk",
+    "center": [
+      56.50049,
+      84.98216
+    ]
+  },
+  "omsk": {
+    "name": "Омск",
+    "page": "omsk",
+    "center": [
+      54.99244,
+      73.36859
+    ]
+  },
+  "barnaul": {
+    "name": "Барнаул",
+    "page": "barnaul",
+    "center": [
+      53.36199,
+      83.72786
+    ]
+  },
+  "krasnoyarsk": {
+    "name": "Красноярск",
+    "page": "krasnoyarsk",
+    "center": [
+      56.03742,
+      92.93136
+    ]
+  },
+  "abakan": {
+    "name": "Абакан",
+    "page": "Abakan",
+    "center": [
+      53.7154,
+      91.42593
+    ]
+  },
+  "kemerovo": {
+    "name": "Кемерово",
+    "page": "kemerovo",
+    "center": [
+      55.35417,
+      86.10435
+    ]
+  },
+  "kyzyl": {
+    "name": "Кызыл",
+    "page": "Kyzyl",
+    "center": [
+      51.71108,
+      94.43776
+    ]
+  },
+  "chelyabinsk": {
+    "name": "Челябинск",
+    "page": "chelyabinsk",
+    "center": [
+      55.1611,
+      61.42877
+    ]
+  },
+  "irkutsk": {
+    "name": "Иркутск",
+    "page": "irkutsk",
+    "center": [
+      52.29566,
+      104.29076
+    ]
+  },
+  "kaliningrad": {
+    "name": "Калининград",
+    "page": "kaliningrad",
+    "center": [
+      54.70639,
+      20.51102
+    ]
+  },
+  "khabarovsk": {
+    "name": "Хабаровск",
+    "page": "habarovsk",
+    "center": [
+      48.46204,
+      135.0971
+    ]
+  },
+  "krasnodar": {
+    "name": "Краснодар",
+    "page": "krasnodar",
+    "center": [
+      45.04534,
+      38.98178
+    ]
+  },
+  "murmansk": {
+    "name": "Мурманск",
+    "page": "Murmansk",
+    "center": [
+      68.96778,
+      33.09922
+    ]
+  },
+  "nizhny-novgorod": {
+    "name": "Нижний Новгород",
+    "page": "n-novgorod",
+    "center": [
+      56.32867,
+      44.00205
+    ]
+  },
+  "perm": {
+    "name": "Пермь",
+    "page": "perm",
+    "center": [
+      58.01046,
+      56.25017
+    ]
+  },
+  "rostov-on-don": {
+    "name": "Ростов-на-Дону",
+    "page": "rostov-on-don",
+    "center": [
+      47.21997,
+      39.70769
+    ]
+  },
+  "samara": {
+    "name": "Самара",
+    "page": "samara",
+    "center": [
+      53.20767,
+      50.13553
+    ]
+  },
+  "saratov": {
+    "name": "Саратов",
+    "page": "saratov",
+    "center": [
+      51.54048,
+      45.9901
+    ]
+  },
+  "stavropol": {
+    "name": "Ставрополь",
+    "page": "Stavropol",
+    "center": [
+      45.03442,
+      41.9642
+    ]
+  },
+  "ufa": {
+    "name": "Уфа",
+    "page": "ufa",
+    "center": [
+      54.74306,
+      55.96779
+    ]
+  },
+  "vladivostok": {
+    "name": "Владивосток",
+    "page": "vladivostok",
+    "center": [
+      43.10562,
+      131.87353
+    ]
+  },
+  "volgograd": {
+    "name": "Волгоград",
+    "page": "volgograd",
+    "center": [
+      48.71378,
+      44.4976
+    ]
+  },
+  "voronezh": {
+    "name": "Воронеж",
+    "page": "voronezh",
+    "center": [
+      51.66833,
+      39.19204
+    ]
+  }
+}

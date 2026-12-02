@@ -1,0 +1,54 @@
+name: Update regional grocery storefronts
+on:
+  schedule:
+    - cron: '35 1,13 * * *'
+  workflow_dispatch:
+    inputs:
+      city:
+        description: Optional city ID for a targeted refresh
+        required: false
+        type: string
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: regional-storefronts
+  cancel-in-progress: false
+jobs:
+  collect:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install browser driver
+        run: python -m pip install 'playwright==1.65.2'
+      - name: Visit public city shops
+        env:
+          CITY: ${{ inputs.city }}
+        run: |
+          args=()
+          if [[ -n "$CITY" ]]; then args=(--cities "$CITY"); fi
+          python -u .github/price-refresh/server/collect-city-shelves.py --channel chrome --workers 3 --output "$RUNNER_TEMP/shelves" "${args[@]}"
+      - name: Publish confirmed prices
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3; do
+            git fetch --quiet origin main
+            git checkout --quiet --detach origin/main
+            python .github/price-refresh/scripts/publish-city-shelves.py "$RUNNER_TEMP/shelves" data/city-retail.js
+            git add -- data/city-retail.js
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -qm "Refresh verified regional grocery prices"
+            if git push origin HEAD:main; then
+              gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" >/dev/null
+              exit 0
+            fi
+          done
+          exit 1
