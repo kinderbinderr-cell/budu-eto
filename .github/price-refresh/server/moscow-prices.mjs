@@ -55,6 +55,13 @@ export function latestPublicShelf(config, sections, now = Date.now()) {
   // Collection can select a different Moscow outlet. Require all sections to match its identity.
   const {branch, address} = sections[0];
   if (!branch || !address) throw Error("Нет филиала или адреса");
+  if (config.allowPartialCategories && sections.length < Object.keys(config.categories).length) {
+    const ids = new Set(sections.map(s=>s.id));
+    if (ids.size !== sections.length || ids.size*2 < Object.keys(config.categories).length ||
+        [...ids].some(id=>!Object.hasOwn(config.categories,id))) throw Error("Недостаточно проверенных разделов одного филиала");
+    config = {...config, categories:Object.fromEntries([...ids].map(id=>[id,config.categories[id]])),
+      goods:Object.fromEntries(Object.entries(config.goods).map(([key, choices])=>[key,choices.filter(r=>ids.has(String(r.categoryId)))]))};
+  }
   return checkedShelf({...config, slug:branch, address}, sections, last);
 }
 export async function savedShelf(bucket,store) {

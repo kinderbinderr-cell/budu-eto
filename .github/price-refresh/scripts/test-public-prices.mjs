@@ -27,3 +27,11 @@ test("reject expired, future, mixed-day, incomplete and mixed-outlet snapshots",
   const mixed=sections();mixed[1].branch="two";
   assert.throws(()=>latestPublicShelf(config,mixed,at+1000));
 });
+test("a partial outlet omits ingredients in unread categories", ()=>{
+  const partial={...config,allowPartialCategories:true,goods:{...config.goods,
+    rice:[{...config.goods.oats[0],categoryId:"b"}]}};
+  const one=sections().slice(0,1);
+  assert.deepEqual(Object.keys(latestPublicShelf(partial,one,at+1000).products),["oats"]);
+  assert.throws(()=>latestPublicShelf(partial,[{...one[0],id:"unknown"}],at+1000));
+  assert.throws(()=>latestPublicShelf({...partial,categories:{...config.categories,c:"В"}},one,at+1000));
+});

@@ -28,6 +28,12 @@ const catalogShops = {
     caption: "Москва и область · цены онлайн-витрины",
   },
 };
+// Keep direct catalogues and saved outlet IDs alongside each available Yandex storefront.
+if (typeof referenceCatalogs !== "undefined") {
+  for (const [id, shelf] of Object.entries(referenceCatalogs)) {
+    if (!catalogShops[id]) catalogShops[id] = {name:shelf.name, caption:"Москва · Яндекс Еда", reference:true};
+  }
+}
 const shopName = (id) => catalogShops[id]?.name || "Магнит";
 const shopCaption = (id) =>
   (catalogShops[id]?.reference && typeof referenceCatalogs!=="undefined" && referenceCatalogs[id]?.address ? referenceCatalogs[id].address+" · Яндекс Еда" : catalogShops[id]?.caption) || shopLocations[id] || "";
@@ -52,7 +58,7 @@ function shopPicker(selected, action) {
     );
   const catalogTile = (id) =>
     tile(id, shopName(id), shopCaption(id), selected.includes(id));
-  return `<div class="shop-list">${catalogTile("perekrestok")}${catalogTile("pyaterochka")}
+  return `<div class="shop-list">${Object.keys(catalogShops).filter(id=>catalogShops[id].reference).map(catalogTile).join("")}
     ${tile("magnit", "Магнит", "Цены выбранного магазина в Москве", selected.includes(outlet))}
     ${
       selected.includes(outlet)
