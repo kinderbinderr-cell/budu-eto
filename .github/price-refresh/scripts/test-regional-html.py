@@ -32,6 +32,18 @@ class StoreObservation(unittest.TestCase):
         reg.parse_page(queries or self.queries,self.now,self.city,self.rule,cat,self.wanted,groups)
         return next(iter(groups.values()))["offers"]
 
+    def test_local_collection_times(self):
+        from datetime import datetime, timedelta, timezone
+        cities = reg.json.loads((server / "retail-cities.json").read_text())
+        midnight = datetime(2026, 12, 3, tzinfo=timezone.utc)
+        for key, city in cities.items():
+            windows = [reg.collection_window(city, midnight + timedelta(hours=h)) for h in range(24)]
+            self.assertEqual(windows.count("full"), 2, key)
+            self.assertEqual(windows.count("repair"), 2, key)
+        self.assertEqual(reg.collection_window(cities["kyzyl"], midnight + timedelta(hours=3)), "full")
+        self.assertIsNone(reg.collection_window(cities["yaroslavl"], midnight + timedelta(hours=3)))
+        self.assertEqual(reg.collection_window(cities["kaliningrad"], midnight + timedelta(hours=11)), "repair")
+
     def test_scoped_product(self):
         self.assertEqual(self.read()["rice"]["unitPrice"],99.99)
         self.assertIn("placeSlug=store-kazan",self.read()["rice"]["url"])

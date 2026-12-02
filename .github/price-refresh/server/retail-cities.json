@@ -5,7 +5,8 @@
     "center": [
       59.93863,
       30.31413
-    ]
+    ],
+    "timezone": "Europe/Moscow"
   },
   "kazan": {
     "name": "Казань",
@@ -13,7 +14,8 @@
     "center": [
       55.78874,
       49.12214
-    ]
+    ],
+    "timezone": "Europe/Moscow"
   },
   "yekaterinburg": {
     "name": "Екатеринбург",
@@ -21,7 +23,8 @@
     "center": [
       56.85733,
       60.61529
-    ]
+    ],
+    "timezone": "Asia/Yekaterinburg"
   },
   "novosibirsk": {
     "name": "Новосибирск",
@@ -29,7 +32,8 @@
     "center": [
       55.02259,
       82.93175
-    ]
+    ],
+    "timezone": "Asia/Novosibirsk"
   },
   "yaroslavl": {
     "name": "Ярославль",
@@ -37,7 +41,8 @@
     "center": [
       57.62987,
       39.87368
-    ]
+    ],
+    "timezone": "Europe/Moscow"
   },
   "kursk": {
     "name": "Курск",
@@ -45,7 +50,8 @@
     "center": [
       51.72689,
       36.18457
-    ]
+    ],
+    "timezone": "Europe/Moscow"
   },
   "izhevsk": {
     "name": "Ижевск",
@@ -53,7 +59,8 @@
     "center": [
       56.85225,
       53.19862
-    ]
+    ],
+    "timezone": "Europe/Samara"
   },
   "kirov": {
     "name": "Киров",
@@ -61,7 +68,8 @@
     "center": [
       58.59809,
       49.65783
-    ]
+    ],
+    "timezone": "Europe/Kirov"
   },
   "kirovo-chepetsk": {
     "name": "Кирово-Чепецк",
@@ -69,7 +77,8 @@
     "center": [
       58.55091,
       50.031
-    ]
+    ],
+    "timezone": "Europe/Kirov"
   },
   "vyatskiye-polyany": {
     "name": "Вятские Поляны",
@@ -77,7 +86,8 @@
     "center": [
       56.22912,
       51.06098
-    ]
+    ],
+    "timezone": "Europe/Kirov"
   },
   "tyumen": {
     "name": "Тюмень",
@@ -85,7 +95,8 @@
     "center": [
       57.15222,
       65.52722
-    ]
+    ],
+    "timezone": "Asia/Yekaterinburg"
   },
   "ishim": {
     "name": "Ишим",
@@ -93,7 +104,8 @@
     "center": [
       56.11254,
       69.48722
-    ]
+    ],
+    "timezone": "Asia/Yekaterinburg"
   },
   "tobolsk": {
     "name": "Тобольск",
@@ -101,7 +113,8 @@
     "center": [
       58.19807,
       68.25457
-    ]
+    ],
+    "timezone": "Asia/Yekaterinburg"
   },
   "khanty-mansiysk": {
     "name": "Ханты-Мансийск",
@@ -109,7 +122,8 @@
     "center": [
       61.00187,
       69.02728
-    ]
+    ],
+    "timezone": "Asia/Yekaterinburg"
   },
   "nizhnevartovsk": {
     "name": "Нижневартовск",
@@ -117,7 +131,8 @@
     "center": [
       60.9344,
       76.5531
-    ]
+    ],
+    "timezone": "Asia/Yekaterinburg"
   },
   "surgut": {
     "name": "Сургут",
@@ -125,7 +140,8 @@
     "center": [
       61.25757,
       73.41775
-    ]
+    ],
+    "timezone": "Asia/Yekaterinburg"
   },
   "beloyarsky": {
     "name": "Белоярский",
@@ -133,7 +149,8 @@
     "center": [
       63.71194,
       66.67222
-    ]
+    ],
+    "timezone": "Asia/Yekaterinburg"
   },
   "salekhard": {
     "name": "Салехард",
@@ -141,7 +158,8 @@
     "center": [
       66.53373,
       66.60955
-    ]
+    ],
+    "timezone": "Asia/Yekaterinburg"
   },
   "nadym": {
     "name": "Надым",
@@ -149,7 +167,8 @@
     "center": [
       65.53333,
       72.51667
-    ]
+    ],
+    "timezone": "Asia/Yekaterinburg"
   },
   "novy-urengoy": {
     "name": "Новый Уренгой",
@@ -157,7 +176,8 @@
     "center": [
       66.08333,
       76.63333
-    ]
+    ],
+    "timezone": "Asia/Yekaterinburg"
   },
   "noyabrsk": {
     "name": "Ноябрьск",
@@ -165,7 +185,8 @@
     "center": [
       63.19309,
       75.43728
-    ]
+    ],
+    "timezone": "Asia/Yekaterinburg"
   },
   "tomsk": {
     "name": "Томск",
@@ -173,7 +194,8 @@
     "center": [
       56.50049,
       84.98216
-    ]
+    ],
+    "timezone": "Asia/Tomsk"
   },
   "omsk": {
     "name": "Омск",
@@ -181,7 +203,8 @@
     "center": [
       54.99244,
       73.36859
-    ]
+    ],
+    "timezone": "Asia/Omsk"
   },
   "barnaul": {
     "name": "Барнаул",
@@ -189,7 +212,8 @@
     "center": [
       53.36199,
       83.72786
-    ]
+    ],
+    "timezone": "Asia/Barnaul"
   },
   "krasnoyarsk": {
     "name": "Красноярск",
@@ -197,7 +221,8 @@
     "center": [
       56.03742,
       92.93136
-    ]
+    ],
+    "timezone": "Asia/Krasnoyarsk"
   },
   "abakan": {
     "name": "Абакан",
@@ -205,7 +230,8 @@
     "center": [
       53.7154,
       91.42593
-    ]
+    ],
+    "timezone": "Asia/Krasnoyarsk"
   },
   "kemerovo": {
     "name": "Кемерово",
@@ -213,7 +239,8 @@
     "center": [
       55.35417,
       86.10435
-    ]
+    ],
+    "timezone": "Asia/Novokuznetsk"
   },
   "kyzyl": {
     "name": "Кызыл",
@@ -221,7 +248,8 @@
     "center": [
       51.71108,
       94.43776
-    ]
+    ],
+    "timezone": "Asia/Krasnoyarsk"
   },
   "chelyabinsk": {
     "name": "Челябинск",
@@ -229,7 +257,8 @@
     "center": [
       55.1611,
       61.42877
-    ]
+    ],
+    "timezone": "Asia/Yekaterinburg"
   },
   "irkutsk": {
     "name": "Иркутск",
@@ -237,7 +266,8 @@
     "center": [
       52.29566,
       104.29076
-    ]
+    ],
+    "timezone": "Asia/Irkutsk"
   },
   "kaliningrad": {
     "name": "Калининград",
@@ -245,7 +275,8 @@
     "center": [
       54.70639,
       20.51102
-    ]
+    ],
+    "timezone": "Europe/Kaliningrad"
   },
   "khabarovsk": {
     "name": "Хабаровск",
@@ -253,7 +284,8 @@
     "center": [
       48.46204,
       135.0971
-    ]
+    ],
+    "timezone": "Asia/Vladivostok"
   },
   "krasnodar": {
     "name": "Краснодар",
@@ -261,7 +293,8 @@
     "center": [
       45.04534,
       38.98178
-    ]
+    ],
+    "timezone": "Europe/Moscow"
   },
   "murmansk": {
     "name": "Мурманск",
@@ -269,7 +302,8 @@
     "center": [
       68.96778,
       33.09922
-    ]
+    ],
+    "timezone": "Europe/Moscow"
   },
   "nizhny-novgorod": {
     "name": "Нижний Новгород",
@@ -277,7 +311,8 @@
     "center": [
       56.32867,
       44.00205
-    ]
+    ],
+    "timezone": "Europe/Moscow"
   },
   "perm": {
     "name": "Пермь",
@@ -285,7 +320,8 @@
     "center": [
       58.01046,
       56.25017
-    ]
+    ],
+    "timezone": "Asia/Yekaterinburg"
   },
   "rostov-on-don": {
     "name": "Ростов-на-Дону",
@@ -293,7 +329,8 @@
     "center": [
       47.21997,
       39.70769
-    ]
+    ],
+    "timezone": "Europe/Moscow"
   },
   "samara": {
     "name": "Самара",
@@ -301,7 +338,8 @@
     "center": [
       53.20767,
       50.13553
-    ]
+    ],
+    "timezone": "Europe/Samara"
   },
   "saratov": {
     "name": "Саратов",
@@ -309,7 +347,8 @@
     "center": [
       51.54048,
       45.9901
-    ]
+    ],
+    "timezone": "Europe/Saratov"
   },
   "stavropol": {
     "name": "Ставрополь",
@@ -317,7 +356,8 @@
     "center": [
       45.03442,
       41.9642
-    ]
+    ],
+    "timezone": "Europe/Moscow"
   },
   "ufa": {
     "name": "Уфа",
@@ -325,7 +365,8 @@
     "center": [
       54.74306,
       55.96779
-    ]
+    ],
+    "timezone": "Asia/Yekaterinburg"
   },
   "vladivostok": {
     "name": "Владивосток",
@@ -333,7 +374,8 @@
     "center": [
       43.10562,
       131.87353
-    ]
+    ],
+    "timezone": "Asia/Vladivostok"
   },
   "volgograd": {
     "name": "Волгоград",
@@ -341,7 +383,8 @@
     "center": [
       48.71378,
       44.4976
-    ]
+    ],
+    "timezone": "Europe/Moscow"
   },
   "voronezh": {
     "name": "Воронеж",
@@ -349,6 +392,7 @@
     "center": [
       51.66833,
       39.19204
-    ]
+    ],
+    "timezone": "Europe/Moscow"
   }
 }

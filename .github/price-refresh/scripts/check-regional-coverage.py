@@ -29,6 +29,16 @@ if len(sys.argv)>2:
             names = {store:s["name"] for shelves in payload["cities"].values() for store,s in shelves.items()}
             for store in sorted(expected,key=names.get):
                 print(f"| {names[store]} | {recent[store]} | {expected[store]} |",file=summary)
+            gaps = {}
+            for city, shelves in sorted(payload["cities"].items()):
+                for key, shop in shelves.items():
+                    latest = collected.get(city, {}).get(key, {})
+                    if not -300000 <= now - latest.get("checkedAt", 0) < 86400000:
+                        gaps.setdefault(shop["name"], []).append(wanted[city]["name"])
+            if gaps:
+                print("\n### Магазины, для которых за сутки нет новых серверных цен\n", file=summary)
+                for chain, cities in sorted(gaps.items()):
+                    print(f"- **{chain}** — {', '.join(cities)}", file=summary)
     absent = [v["name"] for key,v in wanted.items() if not any(
         shelf["city"]==v["name"] and shelf["products"] and -300000 <= now-shelf["checkedAt"] < 86400000
         for shelf in collected.get(key,{}).values())]
@@ -44,5 +54,9 @@ for key, city in wanted.items():
     print(f'{city["name"]}: {len(fresh)}')
     if not fresh:
         missing.append(city["name"])
+expired_pairs = [f'{s["name"]} / {wanted[city]["name"]}' for city, shelves in payload["cities"].items()
+                 for s in shelves.values() if not (s["products"] and -300000 <= now-s["checkedAt"] < 86400000)]
+if expired_pairs:
+    sys.exit("Published store prices missing or older than 24 h: " + ", ".join(expired_pairs))
 if missing:
     sys.exit("No verified current storefront: " + ", ".join(missing))

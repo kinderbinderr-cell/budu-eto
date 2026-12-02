@@ -12,7 +12,11 @@ trap 'rm -rf -- "$run"' EXIT
 start=$(date +%s%3N)
 collect_flags=(--discover)
 pack_flags=()
-if [[ ${1:-} == --repair ]]; then
+if [[ ${1:-} == --local-hours ]]; then
+  shift
+  collect_flags+=(--local-hours --repair-from "$target")
+  pack_flags+=(--repair)
+elif [[ ${1:-} == --repair ]]; then
   shift
   collect_flags+=(--repair-from "$target")
   pack_flags+=(--repair)

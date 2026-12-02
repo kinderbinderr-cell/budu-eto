@@ -1,6 +1,6 @@
 """Refresh physical regional shops from their public, location-selected HTML pages."""
 import argparse
-from collections import defaultdict
+from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
@@ -14,6 +14,7 @@ import time
 from urllib.error import HTTPError
 from urllib.parse import quote, urlsplit
 from urllib.request import Request, urlopen
+from zoneinfo import ZoneInfo
 
 import regional_magnit
 from regional_offers import ORIGIN, norm, verified_offer, write_json
@@ -60,13 +61,18 @@ def distance(a,b):
     return 111.2*math.hypot(a[0]-b[0],(a[1]-b[1])*math.cos(math.radians(b[0])))
 
 
+class OutletMismatch(ValueError):
+    pass
+
+
 def parse_page(queries, date, city, rule, category, wanted, groups):
     place = next(q["state"]["data"] for q in queries if q["queryKey"][:2]==["catalog","shopBySlug"])
     addr = place["address"]
     point = [addr["location"]["lat"],addr["location"]["lon"]]
-    if (place["brandSlug"]!=rule["brand"] or norm(addr["city"])!=norm(city["name"]) or
-            distance(point,city["center"])>60 or place["currency"]["code"]!="RUB" or not addr["short"]):
-        raise ValueError("Different city, chain or currency")
+    if norm(addr["city"]) != norm(city["name"]) or distance(point, city["center"]) > 60:
+        raise OutletMismatch(f'{addr["city"]} ({place["slug"]})')
+    if place["brandSlug"] != rule["brand"] or place["currency"]["code"] != "RUB" or not addr["short"]:
+        raise ValueError("Different chain, currency or missing outlet address")
     branch = place["slug"]
     group = groups.setdefault((branch,addr["short"]),{"point":point,"offers":{},"ranks":{},"times":[]})
     for q in queries:
@@ -107,10 +113,13 @@ def observe(city,rule,point,limit):
     base="/retail/"+rule["brand"]
     queries,html,date=load_page(base,point)
     groups={}
+    foreign_outlets = Counter()
     # The brand page may not serve the requested city, even when individual
     # category pages do. Every offer independently passes the city/branch checks.
     try:
         parse_page(queries,date,city,rule,None,wanted,groups)
+    except OutletMismatch as exc:
+        foreign_outlets[str(exc)] += 1
     except (ValueError,StopIteration):
         pass
     links = {k:path for path,k in CAT_LINK.findall(html) if path.startswith(base+"/cat/") and k in categories}
@@ -126,10 +135,15 @@ def observe(city,rule,point,limit):
         try:
             queries,_,date=load_page(links[cat],point)
             parse_page(queries,date,city,rule,cat,wanted,groups)
+        except OutletMismatch as exc:
+            foreign_outlets[str(exc)] += 1
         except PAGE_ERRORS:
             continue
     if STOP.is_set():
         raise ValueError("Source paused before completing the outlet")
+    if not groups and foreign_outlets:
+        outlets = ", ".join(f"{outlet}: {count}" for outlet, count in foreign_outlets.most_common(3))
+        raise ValueError(f'Expected {city["name"]}. Catalogue returned {outlets}')
     groups={k:g for k,g in groups.items() if g["offers"]}
     if not groups:
         raise ValueError("No current, matching in-stock products")
@@ -168,10 +182,28 @@ def read_targets(path):
     return targets
 
 
+def collection_window(city, now):
+    hour = now.astimezone(ZoneInfo(city["timezone"])).hour
+    if hour in (10, 16):
+        return "full"
+    if hour in (13, 19):
+        return "repair"
+    return None
+
+
 def run(args):
     cities=json.loads((ROOT/"retail-cities.json").read_text())
     if args.cities and (unknown := set(args.cities)-cities.keys()):
         raise ValueError("Unknown cities: "+", ".join(sorted(unknown)))
+    moment = datetime.now(timezone.utc)
+    selected_cities = {
+        key: collection_window(info, moment) if args.local_hours else "full"
+        for key, info in cities.items() if not args.cities or key in args.cities
+    }
+    selected_cities = {key: window for key, window in selected_cities.items() if window}
+    if not selected_cities:
+        print("No cities scheduled this hour", flush=True)
+        return
     rules=json.loads((ROOT/"moscow-rules.json").read_text())
     rules.update(json.loads((ROOT/"regional-retail-rules.json").read_text()))
     seed=read_targets(args.seed)
@@ -185,7 +217,7 @@ def run(args):
     if args.discover:
         brands={r["brand"]:key for key,r in rules.items()}
         for city,info in cities.items():
-            if city == "beloyarsky" or (args.cities and city not in args.cities):
+            if city == "beloyarsky" or city not in selected_cities:
                 continue
             try:
                 queries,_,_=load_page("/"+info["page"],info["center"])
@@ -208,7 +240,7 @@ def run(args):
         except PAGE_ERRORS as exc:
             print(city,store,"missing",str(exc).splitlines()[0][:130],flush=True)
             return None
-    selected=[task for task in targets if not args.cities or task[0] in args.cities]
+    selected=[task for task in targets if task[0] in selected_cities]
     if args.repair_from and args.repair_from.exists():
         try:
             with gzip.open(args.repair_from,"rt",encoding="utf-8") as stream:
@@ -216,8 +248,9 @@ def run(args):
         except (OSError,EOFError,ValueError,KeyError):
             previous={}
         now=time.time()*1000
-        selected=[(city,store) for city,store in selected if not -300000 <= now-
-                  previous.get(city,{}).get(store,{}).get("checkedAt",0) < 8*3600000]
+        selected = [(city, store) for city, store in selected
+                    if (args.local_hours and selected_cities[city] == "full") or not -300000 <=
+                    now - previous.get(city, {}).get(store, {}).get("checkedAt", 0) < 8 * 3600000]
         if not selected:
             print("Every storefront was refreshed within eight hours",flush=True)
             return
@@ -243,6 +276,7 @@ if __name__=="__main__":
     parser.add_argument("--output",type=Path,required=True)
     parser.add_argument("--repair-from",type=Path)
     parser.add_argument("--discover",action="store_true")
+    parser.add_argument("--local-hours", action="store_true", help="Collect locally by city time zone")
     parser.add_argument("--cities",nargs="+")
     parser.add_argument("--categories",type=int)
     parser.add_argument("--workers",type=int,choices=range(1,5),default=3)
