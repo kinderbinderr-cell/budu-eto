@@ -8,16 +8,16 @@ const cityObservations = {
   },
   "apple": {
     "category": "Яблоки, кг",
-    "kopecks": 15175,
-    "period": "2026-10",
-    "source": "https://www.fedstat.ru/indicator/31448",
+    "kopecks": 14790,
+    "period": "2026-11-30",
+    "source": "https://www.fedstat.ru/indicator/37426",
     "unit": "kg"
   },
   "banana": {
     "category": "Бананы, кг",
-    "kopecks": 15319,
-    "period": "2026-10",
-    "source": "https://www.fedstat.ru/indicator/31448",
+    "kopecks": 15927,
+    "period": "2026-11-30",
+    "source": "https://www.fedstat.ru/indicator/37426",
     "unit": "kg"
   },
   "beef": {
@@ -29,9 +29,9 @@ const cityObservations = {
   },
   "beet": {
     "category": "Свёкла столовая, кг",
-    "kopecks": 4816,
-    "period": "2026-10",
-    "source": "https://www.fedstat.ru/indicator/31448",
+    "kopecks": 4608,
+    "period": "2026-11-30",
+    "source": "https://www.fedstat.ru/indicator/37426",
     "unit": "kg"
   },
   "brynza": {
@@ -43,37 +43,37 @@ const cityObservations = {
   },
   "buck": {
     "category": "Крупа гречневая-ядрица, кг",
-    "kopecks": 11909,
-    "period": "2026-10",
-    "source": "https://www.fedstat.ru/indicator/31448",
+    "kopecks": 12484,
+    "period": "2026-11-30",
+    "source": "https://www.fedstat.ru/indicator/37426",
     "unit": "kg"
   },
   "butter": {
     "category": "Масло сливочное, кг",
-    "kopecks": 115962,
-    "period": "2026-10",
-    "source": "https://www.fedstat.ru/indicator/31448",
+    "kopecks": 118343,
+    "period": "2026-11-30",
+    "source": "https://www.fedstat.ru/indicator/37426",
     "unit": "kg"
   },
   "cabbage": {
     "category": "Капуста белокочанная свежая, кг",
-    "kopecks": 3864,
-    "period": "2026-10",
-    "source": "https://www.fedstat.ru/indicator/31448",
+    "kopecks": 3991,
+    "period": "2026-11-30",
+    "source": "https://www.fedstat.ru/indicator/37426",
     "unit": "kg"
   },
   "carrot": {
     "category": "Морковь, кг",
-    "kopecks": 5703,
-    "period": "2026-10",
-    "source": "https://www.fedstat.ru/indicator/31448",
+    "kopecks": 5899,
+    "period": "2026-11-30",
+    "source": "https://www.fedstat.ru/indicator/37426",
     "unit": "kg"
   },
   "cheese": {
     "category": "Сыры твердые, полутвердые и мягкие, кг",
-    "kopecks": 102365,
-    "period": "2026-10",
-    "source": "https://www.fedstat.ru/indicator/31448",
+    "kopecks": 104055,
+    "period": "2026-11-30",
+    "source": "https://www.fedstat.ru/indicator/37426",
     "unit": "kg"
   },
   "chickenLiver": {
@@ -92,37 +92,37 @@ const cityObservations = {
   },
   "cucumber": {
     "category": "Огурцы свежие, кг",
-    "kopecks": 13646,
-    "period": "2026-10",
-    "source": "https://www.fedstat.ru/indicator/31448",
+    "kopecks": 21871,
+    "period": "2026-11-30",
+    "source": "https://www.fedstat.ru/indicator/37426",
     "unit": "kg"
   },
   "curd": {
     "category": "Творог, кг",
-    "kopecks": 50073,
-    "period": "2026-10",
-    "source": "https://www.fedstat.ru/indicator/31448",
+    "kopecks": 50020,
+    "period": "2026-11-30",
+    "source": "https://www.fedstat.ru/indicator/37426",
     "unit": "kg"
   },
   "egg": {
     "category": "Яйца куриные, 10 шт.",
-    "kopecks": 12737,
-    "period": "2026-10",
-    "source": "https://www.fedstat.ru/indicator/31448",
+    "kopecks": 13031,
+    "period": "2026-11-30",
+    "source": "https://www.fedstat.ru/indicator/37426",
     "unit": "10pcs"
   },
   "flour": {
     "category": "Мука пшеничная, кг",
-    "kopecks": 6331,
-    "period": "2026-10",
-    "source": "https://www.fedstat.ru/indicator/31448",
+    "kopecks": 6411,
+    "period": "2026-11-30",
+    "source": "https://www.fedstat.ru/indicator/37426",
     "unit": "kg"
   },
   "frankfurters": {
     "category": "Сосиски, сардельки, кг",
-    "kopecks": 61681,
-    "period": "2026-10",
-    "source": "https://www.fedstat.ru/indicator/31448",
+    "kopecks": 63813,
+    "period": "2026-11-30",
+    "source": "https://www.fedstat.ru/indicator/37426",
     "unit": "kg"
   },
   "garlic": {
@@ -148,9 +148,9 @@ const cityObservations = {
   },
   "kefir": {
     "category": "Кефир, кг",
-    "kopecks": 11806,
-    "period": "2026-10",
-    "source": "https://www.fedstat.ru/indicator/31448",
+    "kopecks": 11984,
+    "period": "2026-11-30",
+    "source": "https://www.fedstat.ru/indicator/37426",
     "unit": "kg"
   },
   "lemon": {
@@ -162,16 +162,16 @@ const cityObservations = {
   },
   "milk": {
     "category": "Молоко питьевое цельное пастеризованное 2,5-3,2% жирности, л",
-    "kopecks": 10400,
-    "period": "2026-10",
-    "source": "https://www.fedstat.ru/indicator/31448",
+    "kopecks": 10600,
+    "period": "2026-11-30",
+    "source": "https://www.fedstat.ru/indicator/37426",
     "unit": "l"
   },
   "millet": {
     "category": "Пшено, кг",
-    "kopecks": 8992,
-    "period": "2026-10",
-    "source": "https://www.fedstat.ru/indicator/31448",
+    "kopecks": 9199,
+    "period": "2026-11-30",
+    "source": "https://www.fedstat.ru/indicator/37426",
     "unit": "kg"
   },
   "oats": {
@@ -183,37 +183,37 @@ const cityObservations = {
   },
   "oil": {
     "category": "Масло подсолнечное, л",
-    "kopecks": 15747,
-    "period": "2026-10",
-    "source": "https://www.fedstat.ru/indicator/31448",
+    "kopecks": 15762,
+    "period": "2026-11-30",
+    "source": "https://www.fedstat.ru/indicator/37426",
     "unit": "l"
   },
   "onion": {
     "category": "Лук репчатый, кг",
-    "kopecks": 5284,
-    "period": "2026-10",
-    "source": "https://www.fedstat.ru/indicator/31448",
+    "kopecks": 5778,
+    "period": "2026-11-30",
+    "source": "https://www.fedstat.ru/indicator/37426",
     "unit": "kg"
   },
   "pasta": {
     "category": "Макаронные изделия из пшеничной муки высшего сорта, кг",
-    "kopecks": 17121,
-    "period": "2026-10",
-    "source": "https://www.fedstat.ru/indicator/31448",
+    "kopecks": 17613,
+    "period": "2026-11-30",
+    "source": "https://www.fedstat.ru/indicator/37426",
     "unit": "kg"
   },
   "pastaNests": {
     "category": "Макаронные изделия из пшеничной муки высшего сорта, кг",
-    "kopecks": 17121,
-    "period": "2026-10",
-    "source": "https://www.fedstat.ru/indicator/31448",
+    "kopecks": 17613,
+    "period": "2026-11-30",
+    "source": "https://www.fedstat.ru/indicator/37426",
     "unit": "kg"
   },
   "pastaShells": {
     "category": "Макаронные изделия из пшеничной муки высшего сорта, кг",
-    "kopecks": 17121,
-    "period": "2026-10",
-    "source": "https://www.fedstat.ru/indicator/31448",
+    "kopecks": 17613,
+    "period": "2026-11-30",
+    "source": "https://www.fedstat.ru/indicator/37426",
     "unit": "kg"
   },
   "pear": {
@@ -232,9 +232,9 @@ const cityObservations = {
   },
   "potato": {
     "category": "Картофель, кг",
-    "kopecks": 5588,
-    "period": "2026-10",
-    "source": "https://www.fedstat.ru/indicator/31448",
+    "kopecks": 5393,
+    "period": "2026-11-30",
+    "source": "https://www.fedstat.ru/indicator/37426",
     "unit": "kg"
   },
   "processedCheese": {
@@ -246,23 +246,23 @@ const cityObservations = {
   },
   "rice": {
     "category": "Рис шлифованный, кг",
-    "kopecks": 17530,
-    "period": "2026-10",
-    "source": "https://www.fedstat.ru/indicator/31448",
+    "kopecks": 17972,
+    "period": "2026-11-30",
+    "source": "https://www.fedstat.ru/indicator/37426",
     "unit": "kg"
   },
   "ryeBread": {
     "category": "Хлеб из ржаной муки и из смеси муки ржаной и пшеничной, кг",
-    "kopecks": 14627,
-    "period": "2026-10",
-    "source": "https://www.fedstat.ru/indicator/31448",
+    "kopecks": 15024,
+    "period": "2026-11-30",
+    "source": "https://www.fedstat.ru/indicator/37426",
     "unit": "kg"
   },
   "salt": {
     "category": "Соль поваренная пищевая, кг",
-    "kopecks": 3392,
-    "period": "2026-10",
-    "source": "https://www.fedstat.ru/indicator/31448",
+    "kopecks": 3516,
+    "period": "2026-11-30",
+    "source": "https://www.fedstat.ru/indicator/37426",
     "unit": "kg"
   },
   "semolina": {
@@ -274,30 +274,30 @@ const cityObservations = {
   },
   "sourCream": {
     "category": "Сметана, кг",
-    "kopecks": 36038,
-    "period": "2026-10",
-    "source": "https://www.fedstat.ru/indicator/31448",
+    "kopecks": 36942,
+    "period": "2026-11-30",
+    "source": "https://www.fedstat.ru/indicator/37426",
     "unit": "kg"
   },
   "sugar": {
     "category": "Сахар-песок, кг",
-    "kopecks": 7953,
-    "period": "2026-10",
-    "source": "https://www.fedstat.ru/indicator/31448",
+    "kopecks": 7439,
+    "period": "2026-11-30",
+    "source": "https://www.fedstat.ru/indicator/37426",
     "unit": "kg"
   },
   "tomato": {
     "category": "Помидоры свежие, кг",
-    "kopecks": 26584,
-    "period": "2026-10",
-    "source": "https://www.fedstat.ru/indicator/31448",
+    "kopecks": 27696,
+    "period": "2026-11-30",
+    "source": "https://www.fedstat.ru/indicator/37426",
     "unit": "kg"
   },
   "vermicelli": {
     "category": "Вермишель, кг",
-    "kopecks": 17103,
-    "period": "2026-10",
-    "source": "https://www.fedstat.ru/indicator/31448",
+    "kopecks": 17274,
+    "period": "2026-11-30",
+    "source": "https://www.fedstat.ru/indicator/37426",
     "unit": "kg"
   },
   "yogurt": {
